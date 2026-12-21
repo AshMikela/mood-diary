@@ -20,7 +20,9 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin === self.location.origin) {
     if (req.mode === 'navigate') {
-      e.respondWith(caches.match('index.html').then(function (r) { return r || fetch(req); }));
+      e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (r) {
+        return r || caches.match('index.html');
+      }).then(function (r) { return r || fetch(req); }));
       return;
     }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (r) { return r || fetch(req); }));

@@ -181,7 +181,7 @@
             <span style="font-size:15px;line-height:22px;color:#C9C6DA">If you know</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <sc-for list="{{causes}}" as="c" hint-placeholder-count="10">
+            <sc-for list="{{causes}}" as="c" hint-placeholder-count="12">
               <button class="press" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height:44px;padding:0 16px;border-radius:22px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:16px;font-weight:700">{{c.label}}</button>
             </sc-for>
           </div>
@@ -245,6 +245,9 @@
         <div role="status" class="rise dA" style="display:flex;flex-direction:column;align-items:center;gap:6px">
           <h1 style="margin:0;display:flex;align-items:center;gap:8px;font-size:32px;line-height:40px;font-weight:800"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved</h1>
           <p style="margin:0;font-size:17px;line-height:24px;font-weight:700">{{last.detail}}</p>
+          <sc-if value="{{last.hasLink}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:16px;line-height:22px;font-weight:700;color:#FFD98A">{{last.link}}</p>
+          </sc-if>
           <p style="margin:0;font-size:16px;line-height:22px;color:#C9C6DA">{{last.where}}</p>
         </div>
       </div>
@@ -276,6 +279,9 @@
           <div aria-live="polite" style="display:flex;flex-direction:column;gap:6px">
             <h1 style="margin:0;font-size:26px;line-height:32px;font-weight:800">{{idea.title}}</h1>
             <p style="margin:0;font-size:15px;line-height:22px;font-weight:700;color:#C9C6DA">{{idea.meta}}</p>
+            <sc-if value="{{idea.hasMine}}" hint-placeholder-val="{{ false }}">
+              <p style="margin:4px 0 0;font-size:15px;line-height:22px;font-weight:800;color:#FFD98A">{{idea.mine}}</p>
+            </sc-if>
           </div>
           <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
             <sc-for list="{{idea.steps}}" as="st" hint-placeholder-count="3">
@@ -288,7 +294,7 @@
               <div class="rise" style="padding:16px 18px;border-radius:20px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:8px">
                 <p style="margin:0;font-size:16px;line-height:24px">{{idea.why}}</p>
                 <sc-if value="{{idea.hasCaution}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">{{idea.caution}}</p></sc-if>
-                <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Evidence: {{idea.evidence}}. {{idea.source}}. Helps somewhat, on average, for many people.</p>
+                <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">{{idea.evidenceLine}}</p>
               </div>
             </sc-if>
           </div>
@@ -497,25 +503,25 @@
           <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">From what you said after trying each one. Fewer than 3 tries is too few to be sure.</p>
         </section>
         <section aria-labelledby="pt-wonder" class="rise d3" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:14px">
-          <h2 id="pt-wonder" style="margin:0;font-size:20px;line-height:26px;font-weight:800">What came up most</h2>
+          <h2 id="pt-wonder" style="margin:0;font-size:20px;line-height:26px;font-weight:800">What lifts you, what weighs on you</h2>
           <sc-if value="{{month.patterns}}" hint-placeholder-val="{{ true }}">
             <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px">
               <div style="display:flex;flex-direction:column;gap:8px">
-                <h3 style="margin:0;font-size:15px;line-height:20px;font-weight:800;color:#C9C6DA">On harder days</h3>
-                <sc-for list="{{month.hard}}" as="h" hint-placeholder-count="2">
+                <h3 style="margin:0;font-size:15px;line-height:20px;font-weight:800;color:#C9C6DA">Lifts you</h3>
+                <sc-for list="{{month.good}}" as="h" hint-placeholder-count="2">
                   <p style="margin:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:22px;font-weight:700">{{h.title}}</span><span style="font-size:14px;line-height:20px;color:#C9C6DA">{{h.count}}</span></p>
                 </sc-for>
               </div>
               <div style="display:flex;flex-direction:column;gap:8px">
-                <h3 style="margin:0;font-size:15px;line-height:20px;font-weight:800;color:#C9C6DA">On good days</h3>
-                <sc-for list="{{month.good}}" as="h" hint-placeholder-count="2">
+                <h3 style="margin:0;font-size:15px;line-height:20px;font-weight:800;color:#C9C6DA">Weighs on you</h3>
+                <sc-for list="{{month.hard}}" as="h" hint-placeholder-count="2">
                   <p style="margin:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:22px;font-weight:700">{{h.title}}</span><span style="font-size:14px;line-height:20px;color:#C9C6DA">{{h.count}}</span></p>
                 </sc-for>
               </div>
             </div>
           </sc-if>
           <p style="margin:0;font-size:16px;line-height:24px">{{month.wonder}}</p>
-          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Hints, not proof. They come from what you said was causing how you felt. Days without a check-in are simply left out.</p>
+          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Hints, not proof, from what you said was causing good and harder check-ins over the last four weeks. After a harder one, the app may suggest more of what lifts you.</p>
         </section>
       </div>
     </section>
@@ -748,6 +754,14 @@ class Component extends DCLogic {
           ],
           costs: [K('Asking for reassurance again and again', 'Brings quick relief, but repeated reassurance-seeking is linked to more anxiety later.'), K('Avoiding what worries you', 'Relief right away, but avoiding keeps the fear going and can shrink your life.')]
         },
+        'Overthinking': {
+          helps: [
+            I('Swap why for what next', '3 min', 'mind', ['Notice the loop: why, why me, what if.', 'Ask instead: what exactly is happening, right now?', 'Then: what is one small step I could take?', 'If there\u2019s none for now, say so and turn to something else.'], 'Asking why over and over keeps the loop turning. Switching to what and how questions helped people overthink less and feel less low in trials.', 'Moderate', 'Watkins 2008; Watkins 2012'),
+            I('Give it a set time', '15 min', 'action', ['Pick 15 minutes later today for thinking it through.', 'When the thoughts start before then, jot one line and park them.', 'At that time, think it through on paper.', 'When the 15 minutes are up, stop, even mid-thought.'], 'Putting worries off to a set time cut down how much people worried in studies, and the thoughts still get a place to go.', 'Moderate', 'Borkovec 1983; McGowan & Behar 2013'),
+            I('Something that takes your hands', '15 min', 'distraction', ['Pick something absorbing: cooking, a puzzle, tidying one spot, a game.', 'Give it 15 minutes, phone away.', 'When the thoughts come back, notice them and go back to the task.'], 'In experiments, a few minutes of absorbing distraction broke the loop and lifted low mood, while dwelling kept it low.', 'Moderate', 'Nolen-Hoeksema & Morrow 1993; Lyubomirsky & Nolen-Hoeksema 1995')
+          ],
+          costs: [K('Going over it again and again', 'Feels like working it out, but replaying the same questions keeps low mood and worry going longer.'), K('Talking it over and over with friends', 'Feels supportive, but going over the same problem together again and again can raise worry for both of you.')]
+        },
         'Low': {
           helps: [
             I('Five-minute start', '5 min', 'action', ['Pick one small thing: routine, needed, or enjoyable.', 'Set a timer for 5 minutes.', 'Start before you feel like it.', 'Afterwards, notice any enjoyment or sense of done.'], 'Low mood makes us pull back, which removes what lifts us. Doing one small thing first breaks that loop.', 'Strong', 'Behavioural activation, Cuijpers 2007; Ekers 2014'),
@@ -780,7 +794,23 @@ class Component extends DCLogic {
           ],
           costs: [K('Checking or searching for news', 'Brings a moment of relief, but repeated checking keeps the doubt alive.'), K('Bracing for the worst early', 'Feels like preparing, but it doesn\u2019t soften bad news and adds hours of worry now.')]
         }
-      }
+      },
+      // When a cause keeps coming with your good check-ins, this is what to suggest on a harder one.
+      // Doing more of what lifts you is behavioural activation.
+      links: (function () {
+        var why = 'Doing more of what tends to lift you is the heart of behavioural activation, one of the best-tested ways to ease low mood. Small and planned works better than waiting until you feel like it.';
+        var L = function (title, time, kind, steps) { return I(title, time, kind, steps, why, 'Strong', 'Cuijpers 2007; Ekers 2014'); };
+        return {
+          'Friends': L('Reach out to a friend', '5 min', 'people', ['Pick one friend you\u2019d like to see or hear from.', 'Message or call. Suggest something small: a call, a walk, a coffee.', 'If now doesn\u2019t work, agree on a time.']),
+          'Family': L('Get in touch with family', '5 min', 'people', ['Pick one person in your family.', 'Call, message or drop by.', 'Share one small thing from your day.']),
+          'Partner': L('Time with your partner', '20 min', 'people', ['Ask your partner for a little time together.', 'Do one small thing together: a walk, a meal, a show.', 'Put both phones away for it.']),
+          'Being active': L('Move for ten minutes', '10 min', 'body', ['Pick something you like: a walk, stretching, dancing, stairs.', 'Keep going for ten minutes, at a pace that feels okay.', 'Notice how you feel afterwards.']),
+          'Being alone': L('Some time to yourself', '20 min', 'mind', ['Find 20 minutes on your own, phone away.', 'Do something quiet you enjoy: read, walk, music.', 'If needed, tell people when you\u2019ll be back.']),
+          'Sleep': L('Protect your sleep tonight', '2 min', 'action', ['Pick a time to start winding down tonight.', 'Put screens away half an hour before bed.', 'Keep your usual wake-up time tomorrow.']),
+          'Work or study': L('Get one small thing done', '15 min', 'action', ['Pick one small task you can finish.', 'Work on it for 15 minutes, nothing else.', 'Notice the sense of done afterwards.']),
+          'Health': L('Look after your body', '10 min', 'body', ['Drink some water, and eat something if you haven\u2019t.', 'Stretch or step outside for a few minutes.', 'Do one thing your body has been asking for.'])
+        };
+      })()
     };
     return this._c;
   }
@@ -1029,6 +1059,7 @@ class Component extends DCLogic {
     if (/lonely/.test(w)) return 'Lonely';
     // Feeling low while alone: the ideas for loneliness fit better than the ones for sadness.
     if (cs.indexOf('Being alone') >= 0 && /^(sad|disappointed|numb|not great)$/.test(w)) return 'Lonely';
+    if (cs.indexOf('Overthinking') >= 0 && x.p < 50) return 'Overthinking';
     if (/anx|worr|nervous|scared|on edge/.test(w)) return 'Worried';
     if (/stress|overwhelm|wound up/.test(w)) return 'Overwhelmed';
     if (/sad|drain|disappoint|numb|tired|hopeless|low|not great|bored/.test(w)) return 'Low';
@@ -1041,7 +1072,7 @@ class Component extends DCLogic {
     // Tiredness isn't sadness: skip 'Let the sadness be there' for tired, drained or bored.
     if (/tired|drain|bored|low on energy/i.test(word || '')) list = list.filter(function (x) { return !/sadness/.test(x.title); });
     if (strength === 'Very') {
-      if (['Overwhelmed', 'Worried', 'Angry'].indexOf(fam) >= 0 && !list.some(function (x) { return x.kind === 'breath'; })) list.unshift(C.breatheIdea);
+      if (['Overwhelmed', 'Worried', 'Angry', 'Overthinking'].indexOf(fam) >= 0 && !list.some(function (x) { return x.kind === 'breath'; })) list.unshift(C.breatheIdea);
       var rank = function (x) { return x.kind === 'breath' ? 0 : x.kind === 'body' ? 1 : 2; };
       list = list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; }).map(function (a) { return a[0]; });
     }
@@ -1050,8 +1081,79 @@ class Component extends DCLogic {
   currentIdea() {
     var s = this.state;
     if (s.breathOnly) return this.content().breatheIdea;
-    var list = this.ideasFor(s.fam, s.last ? s.last.strength : '', s.last ? s.last.word : '');
+    var list = this.offerList();
     return list[s.ideaIdx % list.length];
+  }
+  // The ideas for how you feel now, in order. Research ideas come by default. Once something has happened
+  // twice, your own history goes first: an idea that helped you with this kind of feeling, then one from
+  // what tends to come with your good check-ins. Ideas that didn't help twice move to the back.
+  // Only counts of your own answers, no AI.
+  offerList() {
+    var s = this.state, L = s.last || {}, fam = s.fam, C = this.content(), self = this;
+    var research = this.ideasFor(fam, L.strength || '', L.word || '');
+    var hist = this.history(), tally = {};
+    hist.forEach(function (x) {
+      if (!x.tried || !x.result || self.family(x) !== fam) return;
+      var t = tally[x.tried] || (tally[x.tried] = { used: 0, helped: 0 });
+      t.used++;
+      if (x.result === 'Better') t.helped++;
+    });
+    var mark = function (idea, mine, kind) { return Object.assign({}, idea, { mine: mine, mineKind: kind }); };
+    var helped = Object.keys(tally).filter(function (t) { return tally[t].helped >= 2 && tally[t].helped * 2 > tally[t].used && self.findIdea(t); })
+      .sort(function (a, b) { return tally[b].helped - tally[a].helped || tally[a].used - tally[b].used; }).slice(0, 2)
+      .map(function (t) { return mark(self.findIdea(t), 'Helped you ' + tally[t].helped + ' of ' + tally[t].used + ' times when you ' + self.famPhrase(fam) + '.', 'helped'); });
+    var lk = this.links(hist), cur = L.causes || [];
+    var lift = lk.lifts.filter(function (x) { return cur.indexOf(x.c) < 0 && C.links[x.c]; })[0];
+    var linked = lift ? [mark(C.links[lift.c], lift.c + ' came up in ' + lift.n + ' of your ' + lk.good + ' good check-ins.', 'link')] : [];
+    var notHelping = function (i) { var t = tally[i.title]; return !!t && t.used >= 2 && t.helped === 0; };
+    var out = [], seen = {};
+    var add = function (i) { if (!seen[i.title]) { seen[i.title] = true; out.push(i); } };
+    // At full strength, calming the body still comes first (and says so if it helped you before).
+    if (L.strength === 'Very' && research[0] && research[0].kind === 'breath') add(helped.filter(function (h) { return h.title === research[0].title; })[0] || research[0]);
+    helped.forEach(add);
+    linked.forEach(add);
+    research.filter(function (i) { return !notHelping(i); }).forEach(add);
+    research.filter(notHelping).forEach(add);
+    return out;
+  }
+  findIdea(title) {
+    var C = this.content(), all = [C.breatheIdea];
+    Object.keys(C.families).forEach(function (f) { all = all.concat(C.families[f].helps); });
+    Object.keys(C.links).forEach(function (k) { all.push(C.links[k]); });
+    return all.filter(function (i) { return i.title === title; })[0] || null;
+  }
+  famPhrase(fam) {
+    return { 'Waiting for news': 'were waiting for news', 'Overthinking': 'were overthinking' }[fam] || 'felt ' + fam.toLowerCase();
+  }
+  // What tends to come with good check-ins (pleasant) and with harder ones (unpleasant), from the causes picked.
+  // A cause counts once it has come up twice, and more often on one side than the other.
+  links(hist) {
+    var good = 0, hard = 0, g = {}, h = {};
+    hist.forEach(function (x) {
+      var cs = (x.causes || []).filter(function (c) { return c !== 'Something else'; });
+      if (x.p >= 60) { good++; cs.forEach(function (c) { g[c] = (g[c] || 0) + 1; }); }
+      else if (x.p < 40) { hard++; cs.forEach(function (c) { h[c] = (h[c] || 0) + 1; }); }
+    });
+    var pick = function (a, b) {
+      return Object.keys(a).filter(function (c) { return a[c] >= 2 && a[c] > (b[c] || 0); })
+        .sort(function (x, y) { return a[y] - a[x]; }).map(function (c) { return { c: c, n: a[c] }; });
+    };
+    return { good: good, hard: hard, lifts: pick(g, h), weighs: pick(h, g) };
+  }
+  // Check-ins from the last four weeks, each with how many days ago it was. The play test makes them
+  // from its sample month; the phone app reads the diary instead.
+  history() {
+    var s = this.state, today = new Date().getDate(), out = [];
+    if (!s.wiped) {
+      for (var n = Math.max(1, today - 27); n < today - 1; n++) {
+        var v = this.dayValue(n);
+        if (!v) continue;
+        var w = this.stateFor(v.p, v.e, v.tense), walk = v.p < 40;
+        out.push({ ago: today - n, p: v.p, e: v.e, tense: v.tense, word: w, causes: v.causes, tried: walk ? 'A ten-minute walk' : '', result: walk ? 'Better' : '' });
+      }
+    }
+    Object.keys(s.days).forEach(function (d) { out.push(Object.assign({ ago: today - d }, s.days[d])); });
+    return out.concat(s.checkins.map(function (x) { return Object.assign({ ago: 0 }, x); }));
   }
   partOf(pr) {
     var t = pr && pr.time;
@@ -1214,9 +1316,24 @@ class Component extends DCLogic {
         return { label: l, on: on, bg: st.bg, fg: st.fg, border: st.border, pick: function () { var o = {}; o[key] = on ? '' : l; setCur(o); } };
       });
     };
-    var CAUSES = ['Work or study', 'Money', 'Partner', 'Family', 'Friends', 'Being alone', 'Health', 'Sleep', 'Waiting for news', 'Something else'];
+    var CAUSES = ['Work or study', 'Money', 'Partner', 'Family', 'Friends', 'Being alone', 'Being active', 'Health', 'Sleep', 'Overthinking', 'Waiting for news', 'Something else'];
 
     var idea = this.currentIdea();
+    // Saved, after a good check-in: how often its cause came with good check-ins this week.
+    var goodLine = '';
+    if (!s.editDay && s.last && L.p >= 60 && L.causes && L.causes.length) {
+      var wkGood = this.history().filter(function (x) { return x.ago <= 6 && x.p >= 60; }), bestN = 1;
+      L.causes.forEach(function (c) {
+        if (c === 'Something else') return;
+        var n = wkGood.filter(function (x) { return (x.causes || []).indexOf(c) >= 0; }).length;
+        if (n > bestN) { bestN = n; goodLine = 'That\u2019s ' + n + ' good check-ins about ' + c.toLowerCase() + ' this week.'; }
+      });
+    }
+    // Saved, after a harder check-in: say where the first idea comes from.
+    var first = L.p < 40 && !s.editDay && s.last ? this.offerList()[0] : null;
+    var offerText = first && first.mineKind === 'helped' ? 'Something that helped you before when you ' + this.famPhrase(s.fam) + '. Or skip it, that\u2019s fine.' :
+      first && first.mineKind === 'link' ? 'Something linked to your good days. Or skip it, that\u2019s fine.' :
+      'One small thing that might help when you feel ' + L.word.toLowerCase() + '. Or skip it, that\u2019s fine.';
     var waiting = !s.breathOnly && s.fam === 'Waiting for news';
 
     // Breathe
@@ -1225,7 +1342,7 @@ class Component extends DCLogic {
     var brDur = ph === 'in' ? B.inS + 's' : ph === 'out' ? B.outS + 's' : ph === 'hold' ? '0.3s' : '1.2s';
 
     var afterP = s.after === 'Better' ? L.p + 14 : s.after === 'Worse' ? L.p - 8 : L.p;
-    var REPLY = { Better: 'Good. The app will remember this seemed to help you.', Same: 'That happens. It still counts that you tried.', Worse: 'Sorry it didn\u2019t help. You could try something else, or talk to someone.' };
+    var REPLY = { Better: 'Good. If it keeps helping, it\u2019ll come first next time you feel like this.', Same: 'That happens. It still counts that you tried.', Worse: 'Sorry it didn\u2019t help. You could try something else, or talk to someone.' };
 
     // Your day
     var selIdx = s.daySel < 0 ? list.length - 1 : Math.min(s.daySel, list.length - 1);
@@ -1299,13 +1416,22 @@ class Component extends DCLogic {
         return { title: k, count: b.c[k] + ' of ' + b.n + ' days' };
       });
     };
-    var patterns = logged >= this.patternMin() && (hard.n > 0 || good.n > 0);
+    // What lifts you and what weighs on you: causes that came with good or harder check-ins, last four weeks.
+    var lk = this.links(this.history());
+    var linkList = function (arr, total) {
+      return arr.slice(0, 3).map(function (x) { return { title: x.c, count: x.n + ' of ' + total + ' times' }; });
+    };
+    var lifts = linkList(lk.lifts, lk.good), weighs = linkList(lk.weighs, lk.hard);
+    var patterns = lifts.length > 0 || weighs.length > 0;
+    if (patterns && !lifts.length) lifts = [{ title: 'Nothing yet', count: 'Shows once a cause comes up twice' }];
+    if (patterns && !weighs.length) weighs = [{ title: 'Nothing yet', count: 'Shows once a cause comes up twice' }];
     var DOWS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
     var wkTop = Object.keys(wk).sort(function (x, y) { return wk[y] - wk[x]; })[0];
     var hardTop = topOf(hard)[0];
-    var wonder = !patterns ? this.patternWait(logged) :
-      (wkTop != null && wk[wkTop] >= 2) ? DOWS[wkTop] + ' were harder ' + wk[wkTop] + ' times this month' + (hardTop ? ', mostly about ' + hardTop.title.toLowerCase() : '') + '. Is something about ' + DOWS[wkTop] + '?' :
-      hardTop ? hardTop.title + ' came up on ' + hardTop.count.replace(' days', '') + ' harder days. Worth a thought?' : 'No harder days stood out this month.';
+    var wonder = (logged >= this.patternMin() && wkTop != null && wk[wkTop] >= 2) ? DOWS[wkTop] + ' were harder ' + wk[wkTop] + ' times this month' + (hardTop ? ', mostly about ' + hardTop.title.toLowerCase() : '') + '. Is something about ' + DOWS[wkTop] + '?' :
+      lk.weighs[0] ? lk.weighs[0].c + ' came up in ' + lk.weighs[0].n + ' of your ' + lk.hard + ' harder check-ins. Worth a thought?' :
+      lk.lifts[0] ? lk.lifts[0].c + ' came up in ' + lk.lifts[0].n + ' of your ' + lk.good + ' good check-ins. Worth making room for?' :
+      'Links show up here once a cause comes up twice with a good or a harder feeling.';
 
     var base = this.helpsBase();
     Object.keys(s.results).forEach(function (t) { var r = s.results[t], b = base[t] || [0, 0]; base[t] = [b[0] + r.used, b[1] + r.helped]; });
@@ -1416,15 +1542,19 @@ class Component extends DCLogic {
       last: {
         p: L.p, e: L.e, tense: L.tense, tone: this.tone(L.p, L.e),
         detail: L.word + (L.causes && L.causes.length ? ', about ' + L.causes.join(' and ').toLowerCase() : ''),
+        link: goodLine, hasLink: !!goodLine,
         where: s.editDay ? 'Yesterday shows this in Looking back now.' : part === 'evening' || part === 'night' ? 'It\u2019s in Your day now.' : 'You\u2019ll see it in Your day tonight.'
       },
-      offer: { show: L.p < 40 && !s.editDay, text: 'One small thing that might help when you feel ' + L.word.toLowerCase() + '. Or skip it, that\u2019s fine.' },
+      offer: { show: L.p < 40 && !s.editDay, text: offerText },
       goIdea: function () { self.setState({ ideaIdx: 0, breathOnly: false }); self.go('idea', 'fwd'); },
       // idea
       mood: { p: L.p, e: L.e, tense: L.tense },
       idea: {
-        forLine: waiting ? 'This is waiting worry. It\u2019s normal. You don\u2019t have to solve it right now.' : 'For feeling ' + L.word.toLowerCase(),
-        title: idea.title, meta: idea.time + ' \u00b7 Evidence: ' + idea.evidence,
+        forLine: waiting ? 'This is waiting worry. It\u2019s normal. You don\u2019t have to solve it right now.' : s.fam === 'Overthinking' && !s.breathOnly ? 'For overthinking, and feeling ' + L.word.toLowerCase() : 'For feeling ' + L.word.toLowerCase(),
+        title: idea.title, meta: idea.time + ' \u00b7 ' + (idea.mineKind === 'link' ? 'From your own check-ins' : 'Evidence: ' + idea.evidence),
+        mine: idea.mine || '', hasMine: !!idea.mine,
+        evidenceLine: idea.mineKind === 'link' ? 'Your check-ins show a link, not proof. Evidence for the method: ' + idea.evidence + '. ' + idea.source + '.' :
+          'Evidence: ' + idea.evidence + '. ' + idea.source + '. Helps somewhat, on average, for many people.',
         steps: idea.steps.map(function (t, i) { return { n: i + 1, text: t }; }),
         why: idea.why, evidence: idea.evidence, source: idea.source,
         caution: idea.caution, hasCaution: !!idea.caution,
@@ -1487,7 +1617,7 @@ class Component extends DCLogic {
       goDayBack: go('day', 'back'),
       month: {
         name: MONTHS[Mo], cells: cells, selTitle: selTitle, selDesc: selDesc, helps: helps,
-        patterns: patterns, hard: topOf(hard), good: topOf(good), wonder: wonder, noHelps: helps.length === 0,
+        patterns: patterns, hard: weighs, good: lifts, wonder: wonder, noHelps: helps.length === 0,
         canEdit: yday >= 1 && msel === yday, editLabel: s.days[yday] ? 'Change it again' : 'Add how yesterday felt'
       },
       editYesterday: function () { self.editYesterday(); },

@@ -158,6 +158,15 @@
         words: words, word: es.length === 1 ? es[0].word : '', added: es.some(function (x) { return x.added; })
       };
     }
+    // Your check-ins from the last four weeks, each with how many days ago it was (today's come from the screen).
+    history() {
+      var k = this.dayK, now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var ago = function (d) { return Math.round((t0 - new Date(d + 'T00:00:00').getTime()) / 864e5); };
+      var past = this.store.log.filter(function (x) { return x.date !== k; })
+        .map(function (x) { return Object.assign({ ago: ago(x.date) }, x); })
+        .filter(function (x) { return x.ago >= 1 && x.ago < 28; });
+      return past.concat((this.state.checkins || []).map(function (x) { return Object.assign({ ago: 0 }, x); }));
+    }
     helpsBase() { return {}; }
     helpsExtra() { return []; }
     patternMin() { return 4; }

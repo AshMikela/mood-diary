@@ -1,0 +1,124 @@
+<!-- ===== settings ===== -->
+  <!-- Settings (phone app): reminders through the calendar, privacy, your diary, help lines -->
+  <sc-if value="{{is.settings}}" hint-placeholder-val="{{ false }}">
+    <section class="scr" aria-label="Settings" style="animation:{{anim}};position:absolute;inset:0;padding:56px 0 0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;height:44px;padding:0 24px">
+        <button class="press" onClick="{{toHome}}" style="display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-7px;padding:0 12px 0 0;border:0;background:transparent;color:#F4F2FA;font-size:16px;font-weight:700"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Home</button>
+      </div>
+      <div class="fade" style="flex:1;min-height:0;overflow-y:auto;padding:4px 24px 40px;display:flex;flex-direction:column;gap:16px">
+        <h1 style="margin:0 0 4px;font-size:32px;line-height:40px;font-weight:800">Settings</h1>
+
+        <section aria-labelledby="ap-rem" class="rise" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+          <h2 id="ap-rem" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Reminders</h2>
+          <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">A gentle nudge to check in. Ignore it whenever you like; nothing is lost and nothing counts against you.</p>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{app.rems}}" as="r" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.08)">
+                <div style="display:flex;align-items:center;gap:10px;min-height:56px">
+                  <span style="flex:1;font-size:17px;line-height:22px;font-weight:700">{{r.label}}</span>
+                  <input type="time" aria-label="{{r.timeAria}}" value="{{r.t}}" onChange="{{r.setTime}}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:{{r.timeColor}};font:inherit;font-size:16px;font-weight:700;color-scheme:dark">
+                  <button role="switch" aria-checked="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.toggle}}" style="flex:none;position:relative;width:56px;height:44px;padding:0;border:0;background:transparent"><span aria-hidden="true" style="position:absolute;left:2px;top:6px;width:52px;height:32px;border-radius:16px;background:{{r.track}};transition:background .2s"></span><span aria-hidden="true" style="position:absolute;top:9px;left:{{r.knob}};width:26px;height:26px;border-radius:13px;background:#F4F2FA;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:left .2s cubic-bezier(.2,.8,.2,1)"></span></button>
+                </div>
+                <sc-if value="{{r.show}}" hint-placeholder-val="{{ true }}">
+                  <a class="press" href="{{r.cal}}" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;margin:-4px 0 10px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);color:#F4F2FA;font-size:15px;font-weight:700;text-decoration:none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M8 3v4M16 3v4M4 10h16M12 13v4M10 15h4"></path></svg>Add to Google Calendar</a>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:14px 16px;border-radius:18px;background:rgba(255,217,138,0.10);display:flex;flex-direction:column;gap:8px">
+            <p style="margin:0;font-size:15px;line-height:22px">This version can&#39;t send notifications by itself, so your calendar does it. Add each reminder as a daily event and set its alert to &#39;at time of event&#39;.</p>
+            <button class="press" onClick="{{exportIcs}}" style="align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#FFD98A;font-size:15px;font-weight:800;text-decoration:underline">Another calendar app? Get a calendar file</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="ap-priv" class="rise d1" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+          <h2 id="ap-priv" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Privacy</h2>
+          <p style="margin:0;font-size:16px;line-height:24px">Everything stays on this phone. No account, no cloud, no ads. Nothing leaves the phone unless you export it.</p>
+          <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">Your diary lives in Chrome on this phone. Clearing Chrome&#39;s data for this app deletes it, so export a copy now and then.</p>
+        </section>
+
+        <section aria-labelledby="ap-diary" class="rise d2" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+          <h2 id="ap-diary" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Your diary</h2>
+          <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">{{app.countLine}}</p>
+          <p style="margin:4px 0 0;font-size:15px;line-height:20px;font-weight:800">Export a copy</p>
+          <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+            <button class="press" aria-label="Export as a spreadsheet" onClick="{{exportCsv}}" style="height:48px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,255,255,0.36);background:transparent;color:#F4F2FA;font-size:16px;font-weight:700">Spreadsheet</button>
+            <button class="press" aria-label="Print or save as PDF" onClick="{{exportPdf}}" style="height:48px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,255,255,0.36);background:transparent;color:#F4F2FA;font-size:16px;font-weight:700">PDF</button>
+          </div>
+          <div aria-live="polite" style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{set.askOff}}" hint-placeholder-val="{{ true }}">
+            <button class="press" onClick="{{askDelete}}" style="height:48px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,150,150,0.55);background:transparent;color:#FFC2C2;font-size:16px;font-weight:700">Delete everything</button>
+          </sc-if>
+          <sc-if value="{{set.askOn}}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-labelledby="ap-del" class="rise" style="padding:16px;border-radius:20px;background:rgba(255,120,120,0.10);border:1px solid rgba(255,150,150,0.35);display:flex;flex-direction:column;gap:10px">
+              <p id="ap-del" style="margin:0;font-size:17px;line-height:22px;font-weight:800">Delete everything?</p>
+              <p style="margin:0;font-size:15px;line-height:22px;color:#E4E1F0">All your check-ins, notes and what helped will be gone from this phone. This can&#39;t be undone. Export first if you want a copy.</p>
+              <button class="press" onClick="{{doDelete}}" style="height:52px;border:0;border-radius:26px;background:#FFC2C2;color:#3A0F14;font-size:17px;font-weight:800">Delete everything</button>
+              <button class="press" onClick="{{keepDiary}}" style="height:48px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,255,255,0.36);background:transparent;color:#F4F2FA;font-size:16px;font-weight:700">Keep my diary</button>
+            </div>
+          </sc-if>
+          </div>
+        </section>
+
+        <section aria-labelledby="ap-lines" class="rise d3" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:14px">
+          <h2 id="ap-lines" style="margin:0;font-size:20px;line-height:26px;font-weight:800">If it gets too much</h2>
+          <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">These show on &#39;Need help now?&#39;. Find a free helpline for your country, then add it here.</p>
+          <a class="press" href="https://findahelpline.com" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);color:#F4F2FA;font-size:15px;font-weight:700;text-decoration:none">Find a helpline</a>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label for="ap-line-name" style="font-size:15px;line-height:20px;font-weight:800">Your helpline</label>
+            <input id="ap-line-name" type="text" autocomplete="off" placeholder="Name" value="{{app.lineName}}" onChange="{{setLineName}}" style="height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:#F4F2FA;font:inherit;font-size:16px">
+            <input type="tel" autocomplete="off" aria-label="Helpline number" placeholder="Number" value="{{app.lineNumber}}" onChange="{{setLineNumber}}" style="height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:#F4F2FA;font:inherit;font-size:16px">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label for="ap-trust-name" style="font-size:15px;line-height:20px;font-weight:800">Someone you trust</label>
+            <input id="ap-trust-name" type="text" autocomplete="off" placeholder="Name" value="{{app.trustName}}" onChange="{{setTrustName}}" style="height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:#F4F2FA;font:inherit;font-size:16px">
+            <input type="tel" autocomplete="off" aria-label="Their phone number" placeholder="Phone number" value="{{app.trustPhone}}" onChange="{{setTrustPhone}}" style="height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:#F4F2FA;font:inherit;font-size:16px">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label for="ap-sos" style="font-size:15px;line-height:20px;font-weight:800">Emergency number</label>
+            <input id="ap-sos" type="tel" autocomplete="off" value="{{app.emergency}}" onChange="{{setEmergency}}" style="height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.06);color:#F4F2FA;font:inherit;font-size:16px">
+            <span style="font-size:14px;line-height:20px;color:#BDBAD3">112 works across Europe and on most mobile phones. Change it if your country uses another.</span>
+          </div>
+        </section>
+        <p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#BDBAD3;text-align:center">A private diary. Not therapy or medical advice.</p>
+      </div>
+    </section>
+  </sc-if>
+<!-- ===== help ===== -->
+  <!-- Crisis support (phone app): your own helpline and contact from Settings, and the emergency number -->
+  <sc-if value="{{is.help}}" hint-placeholder-val="{{ false }}">
+    <section class="scr" aria-label="Help now" style="animation:{{anim}};position:absolute;inset:0;padding:56px 24px 28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;background:linear-gradient(180deg, #121423, #0D0F1A)">
+      <div style="display:flex;align-items:center;height:44px">
+        <button class="press" onClick="{{closeHelp}}" style="display:flex;align-items:center;gap:6px;min-height:44px;margin-left:-5px;padding:0 12px 0 0;border:0;background:transparent;color:#F4F2FA;font-size:16px;font-weight:700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Close</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <dc-import name="Glow" p="45" e="40" tense="false" size="80" uid="ptx" bg="transparent" hint-size="100px,100px"></dc-import>
+        <h1 style="margin:0;font-size:26px;line-height:32px;font-weight:800">You don&#39;t have to get through this alone</h1>
+      </div>
+      <sc-if value="{{app.hasLine}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font-size:16px;line-height:24px;color:#C9C6DA">Talk to someone at {{app.lineName}}.</p>
+          <a class="press" href="{{app.lineCall}}" style="display:flex;align-items:center;justify-content:center;height:60px;border-radius:30px;background:#F4F2FA;color:#1B1D33;font-size:19px;font-weight:800;text-decoration:none">Call {{app.lineName}}</a>
+          <a class="press" href="{{app.lineText}}" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;border:1px solid rgba(255,255,255,0.36);color:#F4F2FA;font-size:17px;font-weight:700;text-decoration:none">Text instead</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{app.noLine}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font-size:16px;line-height:24px;color:#C9C6DA">Free, confidential helplines for your country, listed in one place. You can call, text or chat.</p>
+          <a class="press" href="https://findahelpline.com" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;height:60px;border-radius:30px;background:#F4F2FA;color:#1B1D33;font-size:19px;font-weight:800;text-decoration:none">Find a helpline now</a>
+        </div>
+      </sc-if>
+      <a class="press" href="{{app.sosCall}}" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;border:1.5px solid #FFD98A;color:#FFD98A;font-size:17px;font-weight:800;text-decoration:none">Emergency: call {{app.emergency}}</a>
+      <div style="display:flex;flex-direction:column;margin-top:4px">
+        <button class="press" onClick="{{helpBreathe}}" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,0.10);background:transparent;color:#F4F2FA;font-size:17px;font-weight:700;text-align:left">Breathe with me<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+        <sc-if value="{{app.hasTrust}}" hint-placeholder-val="{{ false }}">
+          <a class="press" href="{{app.trustText}}" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;color:#F4F2FA;font-size:17px;font-weight:700;text-decoration:none">Message {{app.trustName}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
+        </sc-if>
+        <sc-if value="{{app.noTrust}}" hint-placeholder-val="{{ true }}">
+          <button class="press" onClick="{{goSettings}}" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0;border:0;background:transparent;color:#F4F2FA;font-size:17px;font-weight:700;text-align:left">Add someone you trust<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+        </sc-if>
+      </div>
+      <div style="flex:1"></div>
+      <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">{{app.helpFoot}}</p>
+    </section>
+  </sc-if>

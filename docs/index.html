@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B1D33">
+<meta name="description" content="A private mood diary. Everything stays on your phone.">
+<title>Mood diary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#121423;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#app{position:fixed;inset:0;overflow:hidden}
+.pt a{-webkit-tap-highlight-color:transparent}
+.pt a:focus-visible{outline:3px solid #FFD98A;outline-offset:3px}
+#print{display:none}
+@media (max-width:380px){.pt .pt-date{font-size:14px !important}.pt .pt-help{padding:0 12px !important;font-size:14px !important}}
+/* Shared look and motion for the mood app screens. Linked from Playtest.dc.html and every screen that shows it. */
+.pt *{box-sizing:border-box}
+.pt a{color:#F4F2FA}
+.pt button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pt button:focus-visible,.pt input:focus-visible,.pt textarea:focus-visible{outline:3px solid #FFD98A;outline-offset:3px}
+.pt input::placeholder,.pt textarea::placeholder{color:#BDBAD3}
+.press{transition:transform .14s cubic-bezier(.2,0,0,1),background-color .18s cubic-bezier(.4,0,.2,1),color .18s cubic-bezier(.4,0,.2,1),border-color .18s cubic-bezier(.4,0,.2,1)}
+.press:active{transform:scale(.97)}
+.fade{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent)}
+@keyframes in-fwd{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes in-back{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@keyframes in-up{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes in-fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes saved{0%{transform:scale(.9)}18%{transform:scale(1.06,.94)}50%{transform:scale(.97,1.04) translateY(-5px)}75%{transform:scale(1.01,.99) translateY(-1px)}100%{transform:none}}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ping{0%{transform:scale(.75);opacity:.7}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dot{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.rise{animation:rise .32s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.04s}.d2{animation-delay:.08s}.d3{animation-delay:.12s}.dA{animation-delay:.32s}.dB{animation-delay:.6s}
+.saved{animation:saved .9s cubic-bezier(.2,.8,.2,1) both}
+.ring{animation:ring .7s .15s cubic-bezier(.22,1,.36,1) both}
+.draw{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .36s .2s cubic-bezier(.22,1,.36,1) forwards}
+.ping{animation:ping 2.4s cubic-bezier(.22,1,.36,1) infinite}
+.swap{animation:swap .3s cubic-bezier(.22,1,.36,1) both}
+.dot{animation:dot .3s cubic-bezier(.22,1,.36,1) both}
+.squish{transition-property:transform}
+.breath{transition-property:transform;transition-timing-function:cubic-bezier(.37,0,.63,1)}
+.fill{transition:width .6s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion: reduce){
+.scr{animation:in-fade .2s ease both !important}
+.rise,.swap,.dot,.saved{animation:none}
+.ring{display:none}
+.draw{animation:none;stroke-dashoffset:0}
+.ping{animation:none;opacity:.5}
+.press:active{transform:none}
+.squish,.breath{transition:none !important;transform:none !important}
+}
+
+@media print{
+  html,body{background:#fff;height:auto}
+  #app{display:none !important}
+  #print{display:block;color:#15172a;font:15px/1.5 Nunito,system-ui,sans-serif;padding:8px}
+  #print h1{font-size:26px;margin:0 0 4px}
+  #print .sub{color:#555;margin:0 0 18px}
+  #print h2{font-size:17px;margin:18px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}
+  #print ul{margin:0;padding-left:18px}
+  #print li{margin:4px 0}
+  #print li.good{color:#6a4b00}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print"></div>
+<noscript><p style="color:#F4F2FA;padding:24px;font:16px system-ui">Mood diary needs JavaScript turned on.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow character</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:{{boxPx}};height:{{boxPx}};display:flex;align-items:center;justify-content:center;background:{{bg}};color:#F4F2FA;font-family:Nunito,system-ui,sans-serif;pointer-events:none">
+  <svg role="img" aria-label="{{label}}" aria-hidden="{{hidden}}" width="{{size}}" height="{{size}}" viewBox="0 0 200 200" style="overflow:visible;display:block">
+    <defs>
+      <radialGradient id="h{{uid}}">
+        <stop offset="0.3" stop-color="{{cB}}" stop-opacity="{{haloA}}"></stop>
+        <stop offset="1" stop-color="{{cB}}" stop-opacity="0"></stop>
+      </radialGradient>
+      <!-- The glow: a soft sphere filled with wide fields of colour that melt into each other and circle slowly,
+           a family of three colours for each mood nearby, shaded deeper at the edge and lighter at the top left. -->
+      <linearGradient id="g{{uid}}" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+        <stop offset="0" stop-color="{{cA}}"></stop>
+        <stop offset="0.5" stop-color="{{cB}}"></stop>
+        <stop offset="1" stop-color="{{cC}}"></stop>
+      </linearGradient>
+      <radialGradient id="l{{uid}}" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="{{light}}" stop-opacity="{{lightA}}"></stop>
+        <stop offset="1" stop-color="{{light}}" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="k{{uid}}" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="{{hiA}}"></stop>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+      </radialGradient>
+      <clipPath id="c{{uid}}">
+        <path d="{{d0}}">
+          <animate attributeName="d" values="{{morphValues}}" keyTimes="{{morphTimes}}" keySplines="{{morphSplines}}" calcMode="spline" dur="{{morphDur}}" repeatCount="indefinite"></animate>
+        </path>
+      </clipPath>
+      <filter id="b{{uid}}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="{{haloBlur}}"></feGaussianBlur></filter>
+      <filter id="m{{uid}}" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur stdDeviation="15"></feGaussianBlur></filter>
+      <radialGradient id="v{{uid}}" cx="0.44" cy="0.4" r="0.64">
+        <stop offset="0.62" stop-color="#120E2A" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#120E2A" stop-opacity="{{rimA}}"></stop>
+      </radialGradient>
+    </defs>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="{{floatValues}}" dur="{{floatDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform>
+      <circle cx="100" cy="100" r="99" fill="url(#h{{uid}})">
+        <animate attributeName="opacity" values="{{haloValues}}" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animate>
+      </circle>
+      <g transform="translate(100 100)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="{{scaleValues}}" keyTimes="{{scaleTimes}}" keySplines="{{scaleSplines}}" calcMode="spline" dur="{{scaleDur}}" repeatCount="indefinite"></animateTransform>
+          <g transform="translate(-100 -100)">
+            <path d="{{d0}}" fill="{{cB}}" opacity="{{blurA}}" filter="url(#b{{uid}})">
+              <animate attributeName="d" values="{{morphValues}}" keyTimes="{{morphTimes}}" keySplines="{{morphSplines}}" calcMode="spline" dur="{{morphDur}}" repeatCount="indefinite"></animate>
+            </path>
+            <path d="{{d0}}" fill="url(#g{{uid}})">
+              <animate attributeName="d" values="{{morphValues}}" keyTimes="{{morphTimes}}" keySplines="{{morphSplines}}" calcMode="spline" dur="{{morphDur}}" repeatCount="indefinite"></animate>
+            </path>
+            <g clip-path="url(#c{{uid}})">
+              <g filter="url(#m{{uid}})">
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="{{spin}}" dur="{{spinDur}}" repeatCount="indefinite"></animateTransform>
+                  <circle cx="{{p2.cx}}" cy="{{p2.cy}}" r="{{p2.r}}" fill="{{p2.c}}" opacity="{{p2.o}}"><animateTransform attributeName="transform" type="translate" values="{{p2.mv}}" dur="{{p2.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p1.cx}}" cy="{{p1.cy}}" r="{{p1.r}}" fill="{{p1.c}}" opacity="{{p1.o}}"><animateTransform attributeName="transform" type="translate" values="{{p1.mv}}" dur="{{p1.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p0.cx}}" cy="{{p0.cy}}" r="{{p0.r}}" fill="{{p0.c}}" opacity="{{p0.o}}"><animateTransform attributeName="transform" type="translate" values="{{p0.mv}}" dur="{{p0.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p5.cx}}" cy="{{p5.cy}}" r="{{p5.r}}" fill="{{p5.c}}" opacity="{{p5.o}}"><animateTransform attributeName="transform" type="translate" values="{{p5.mv}}" dur="{{p5.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p4.cx}}" cy="{{p4.cy}}" r="{{p4.r}}" fill="{{p4.c}}" opacity="{{p4.o}}"><animateTransform attributeName="transform" type="translate" values="{{p4.mv}}" dur="{{p4.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p3.cx}}" cy="{{p3.cy}}" r="{{p3.r}}" fill="{{p3.c}}" opacity="{{p3.o}}"><animateTransform attributeName="transform" type="translate" values="{{p3.mv}}" dur="{{p3.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p8.cx}}" cy="{{p8.cy}}" r="{{p8.r}}" fill="{{p8.c}}" opacity="{{p8.o}}"><animateTransform attributeName="transform" type="translate" values="{{p8.mv}}" dur="{{p8.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p7.cx}}" cy="{{p7.cy}}" r="{{p7.r}}" fill="{{p7.c}}" opacity="{{p7.o}}"><animateTransform attributeName="transform" type="translate" values="{{p7.mv}}" dur="{{p7.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p6.cx}}" cy="{{p6.cy}}" r="{{p6.r}}" fill="{{p6.c}}" opacity="{{p6.o}}"><animateTransform attributeName="transform" type="translate" values="{{p6.mv}}" dur="{{p6.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p11.cx}}" cy="{{p11.cy}}" r="{{p11.r}}" fill="{{p11.c}}" opacity="{{p11.o}}"><animateTransform attributeName="transform" type="translate" values="{{p11.mv}}" dur="{{p11.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p10.cx}}" cy="{{p10.cy}}" r="{{p10.r}}" fill="{{p10.c}}" opacity="{{p10.o}}"><animateTransform attributeName="transform" type="translate" values="{{p10.mv}}" dur="{{p10.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p9.cx}}" cy="{{p9.cy}}" r="{{p9.r}}" fill="{{p9.c}}" opacity="{{p9.o}}"><animateTransform attributeName="transform" type="translate" values="{{p9.mv}}" dur="{{p9.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p14.cx}}" cy="{{p14.cy}}" r="{{p14.r}}" fill="{{p14.c}}" opacity="{{p14.o}}"><animateTransform attributeName="transform" type="translate" values="{{p14.mv}}" dur="{{p14.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p13.cx}}" cy="{{p13.cy}}" r="{{p13.r}}" fill="{{p13.c}}" opacity="{{p13.o}}"><animateTransform attributeName="transform" type="translate" values="{{p13.mv}}" dur="{{p13.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p12.cx}}" cy="{{p12.cy}}" r="{{p12.r}}" fill="{{p12.c}}" opacity="{{p12.o}}"><animateTransform attributeName="transform" type="translate" values="{{p12.mv}}" dur="{{p12.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p17.cx}}" cy="{{p17.cy}}" r="{{p17.r}}" fill="{{p17.c}}" opacity="{{p17.o}}"><animateTransform attributeName="transform" type="translate" values="{{p17.mv}}" dur="{{p17.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p16.cx}}" cy="{{p16.cy}}" r="{{p16.r}}" fill="{{p16.c}}" opacity="{{p16.o}}"><animateTransform attributeName="transform" type="translate" values="{{p16.mv}}" dur="{{p16.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p15.cx}}" cy="{{p15.cy}}" r="{{p15.r}}" fill="{{p15.c}}" opacity="{{p15.o}}"><animateTransform attributeName="transform" type="translate" values="{{p15.mv}}" dur="{{p15.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p20.cx}}" cy="{{p20.cy}}" r="{{p20.r}}" fill="{{p20.c}}" opacity="{{p20.o}}"><animateTransform attributeName="transform" type="translate" values="{{p20.mv}}" dur="{{p20.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p19.cx}}" cy="{{p19.cy}}" r="{{p19.r}}" fill="{{p19.c}}" opacity="{{p19.o}}"><animateTransform attributeName="transform" type="translate" values="{{p19.mv}}" dur="{{p19.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p18.cx}}" cy="{{p18.cy}}" r="{{p18.r}}" fill="{{p18.c}}" opacity="{{p18.o}}"><animateTransform attributeName="transform" type="translate" values="{{p18.mv}}" dur="{{p18.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p23.cx}}" cy="{{p23.cy}}" r="{{p23.r}}" fill="{{p23.c}}" opacity="{{p23.o}}"><animateTransform attributeName="transform" type="translate" values="{{p23.mv}}" dur="{{p23.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p22.cx}}" cy="{{p22.cy}}" r="{{p22.r}}" fill="{{p22.c}}" opacity="{{p22.o}}"><animateTransform attributeName="transform" type="translate" values="{{p22.mv}}" dur="{{p22.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                  <circle cx="{{p21.cx}}" cy="{{p21.cy}}" r="{{p21.r}}" fill="{{p21.c}}" opacity="{{p21.o}}"><animateTransform attributeName="transform" type="translate" values="{{p21.mv}}" dur="{{p21.mvDur}}" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="{{sine2}}"></animateTransform></circle>
+                </g>
+              </g>
+              <circle cx="100" cy="100" r="64" fill="url(#v{{uid}})"></circle>
+              <circle cx="86" cy="80" r="44" fill="url(#l{{uid}})"></circle>
+              <circle cx="80" cy="72" r="20" fill="url(#k{{uid}})"></circle>
+            </g>
+            <path d="{{d0}}" fill="none" stroke="{{edge}}" stroke-opacity="0.3" stroke-width="1">
+              <animate attributeName="d" values="{{morphValues}}" keyTimes="{{morphTimes}}" keySplines="{{morphSplines}}" calcMode="spline" dur="{{morphDur}}" repeatCount="indefinite"></animate>
+            </path>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"p":{"editor":"range","min":0,"max":100,"step":1,"default":72,"section":"Mood"},"e":{"editor":"range","min":0,"max":100,"step":1,"default":55,"section":"Mood"},"tense":{"editor":"boolean","default":false,"section":"Mood"},"points":{"editor":"text","default":"","section":"Mood"},"mode":{"editor":"enum","options":["float","breathe","hold"],"default":"float","section":"Motion"},"size":{"editor":"int","min":40,"max":600,"default":240,"section":"Look"},"bg":{"editor":"color","default":"#161A2B","section":"Look"},"uid":{"editor":null,"default":"solo"},"label":{"editor":null,"default":""},"$preview":{"width":260,"height":260}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var mq = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    // dp/de are the colour actually shown; they glide towards the p/e props.
+    this.state = { reduce: !!(mq && mq.matches), dp: this.target(props).p, de: this.target(props).e };
+  }
+  target(pr) {
+    var num = function (v, d) { var n = Number(v); return (v === undefined || v === null || v === '' || isNaN(n)) ? d : n; };
+    return { p: Math.max(0, Math.min(100, num(pr.p, 72))), e: Math.max(0, Math.min(100, num(pr.e, 55))) };
+  }
+  componentDidMount() {
+    var self = this;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = function (ev) { self.setState({ reduce: ev.matches }); };
+    if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    if (this.mq.matches !== this.state.reduce) this.setState({ reduce: this.mq.matches });
+  }
+  componentDidUpdate(prev) {
+    var t = this.target(this.props), o = this.target(prev);
+    if (t.p === o.p && t.e === o.e) return;
+    if (this.state.reduce || typeof window === 'undefined' || !window.requestAnimationFrame) {
+      this.setState({ dp: t.p, de: t.e });
+      return;
+    }
+    if (this.raf) return;
+    var self = this;
+    var tick = function () {
+      var g = self.target(self.props), s = self.state;
+      var np = s.dp + (g.p - s.dp) * 0.18, ne = s.de + (g.e - s.de) * 0.18;
+      var done = Math.abs(g.p - np) < 0.4 && Math.abs(g.e - ne) < 0.4;
+      self.setState({ dp: done ? g.p : np, de: done ? g.e : ne });
+      self.raf = done ? null : window.requestAnimationFrame(tick);
+    };
+    this.raf = window.requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+    if (this.raf && typeof window !== 'undefined') window.cancelAnimationFrame(this.raf);
+    this.raf = null;
+  }
+  flag(v, d) {
+    if (v === undefined || v === null || v === '') return d;
+    return v === true || v === 'true';
+  }
+  mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+  // ---------- Mood colours ----------
+  // Each kind of mood has its own colour and its own place on the map. The light takes the colours
+  // of the moods nearest to it. Right on a mood it's that colour. Between moods (say tired and angry)
+  // the glow shows each mood's own colour, blue and red moving around each other, never one mixed colour.
+  // Low-energy colours are darker. Tense turns red and orange a little towards raspberry.
+  moods() {
+    // p, e: where the mood sits on the map. cols: its family of three colours (OKLCH lightness, chroma, hue),
+    // the first being its own colour. at: where its colours sit inside the glow; moods next to each
+    // other on the map sit on opposite sides, so a mix shows both.
+    return [
+      { name: 'in between', p: 50, e: 50, at: 0, cols: [[0.68, 0.10, 305], [0.74, 0.09, 345], [0.64, 0.11, 275]] },
+      { name: 'angry', p: 10, e: 88, at: 200, cols: [[0.60, 0.22, 27], [0.68, 0.20, 45], [0.52, 0.21, 8]] },
+      { name: 'lots of energy', p: 48, e: 92, at: 45, cols: [[0.74, 0.18, 55], [0.82, 0.17, 78], [0.68, 0.18, 28]] },
+      { name: 'happy', p: 86, e: 84, at: 250, cols: [[0.87, 0.17, 90], [0.78, 0.17, 62], [0.92, 0.13, 108]] },
+      { name: 'good', p: 90, e: 46, at: 95, cols: [[0.80, 0.13, 50], [0.73, 0.15, 0], [0.86, 0.12, 80]] },
+      { name: 'calm', p: 76, e: 18, at: 300, cols: [[0.66, 0.12, 190], [0.70, 0.12, 228], [0.80, 0.12, 165]] },
+      { name: 'tired', p: 44, e: 8, at: 145, cols: [[0.52, 0.12, 255], [0.62, 0.10, 282], [0.55, 0.09, 222]] },
+      { name: 'sad', p: 10, e: 26, at: 350, cols: [[0.44, 0.18, 280], [0.50, 0.19, 302], [0.42, 0.16, 262]] }
+    ];
+  }
+  // How much each mood counts where the light is (weights add up to 1).
+  moodMix(p, e, tense) {
+    var M = this.moods(), out = [], sum = 0, s2 = 0, i, self = this;
+    for (i = 0; i < M.length; i++) {
+      var dx = p - M[i].p, dy = e - M[i].e, d = Math.sqrt(dx * dx + dy * dy) * (i === 0 ? 1.8 : 1);
+      out.push({ m: M[i], w: 1 / Math.pow(d + 3, 3) });
+      sum += out[i].w;
+    }
+    // Moods that hardly count are left out, so a clear mood shows clearly.
+    out.forEach(function (o) { o.w = Math.max(0, o.w / sum - 0.06); s2 += o.w; });
+    out.forEach(function (o) {
+      var warm = o.m.name === 'angry' || o.m.name === 'lots of energy';
+      o.w = o.w / s2;
+      o.labs = o.m.cols.map(function (c) {
+        var h = (c[2] - (tense && warm ? 18 : 0)) * Math.PI / 180;
+        return [c[0], c[1] * Math.cos(h), c[1] * Math.sin(h)];
+      });
+      o.lab = o.labs[0];
+      o.rgbs = o.labs.map(function (l) { return self.labToRgb(l); });
+      o.rgb = o.rgbs[0];
+    });
+    return out;
+  }
+  blendLab(mix) {
+    var l = [0, 0, 0];
+    mix.forEach(function (o) { l[0] += o.lab[0] * o.w; l[1] += o.lab[1] * o.w; l[2] += o.lab[2] * o.w; });
+    return l;
+  }
+  labToRgb(lab) {
+    var conv = function (L, a, b) {
+      var l = L + 0.3963377774 * a + 0.2158037573 * b, m = L - 0.1055613458 * a - 0.0638541728 * b, s = L - 0.0894841775 * a - 1.2914855480 * b;
+      l = l * l * l; m = m * m * m; s = s * s * s;
+      return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    };
+    var lin = conv(lab[0], lab[1], lab[2]);
+    var inside = function (v) { return v[0] >= -0.001 && v[0] <= 1.001 && v[1] >= -0.001 && v[1] <= 1.001 && v[2] >= -0.001 && v[2] <= 1.001; };
+    // Out of the screen's range: keep the lightness and hue, and find the strongest colour that fits.
+    if (!inside(lin)) {
+      var lo = 0, hi = 1, n = 0;
+      for (; n < 18; n++) { var mid = (lo + hi) / 2; if (inside(conv(lab[0], lab[1] * mid, lab[2] * mid))) lo = mid; else hi = mid; }
+      lin = conv(lab[0], lab[1] * lo, lab[2] * lo);
+    }
+    return lin.map(function (x) {
+      x = Math.max(0, Math.min(1, x));
+      return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055));
+    });
+  }
+  // One colour, for tints and the sky (the light around the glow mixes, as light does).
+  colorFor(p, e, tense) { return this.labToRgb(this.blendLab(this.moodMix(p, e, tense))); }
+  // A whole day: every check-in adds its moods, and each counts the same,
+  // so the day's glow holds all of them in proportion. points: "p,e,tense;p,e,tense".
+  pointsOf(str) {
+    if (!str) return null;
+    var out = String(str).split(';').map(function (x) {
+      var a = x.split(',');
+      return [Number(a[0]), Number(a[1]), a[2] === '1' || a[2] === 'true'];
+    }).filter(function (a) { return a.length === 3 && !isNaN(a[0]) && !isNaN(a[1]); });
+    return out.length ? out : null;
+  }
+  dayMix(pts, tense) {
+    var self = this, sum = null;
+    pts.forEach(function (pt) {
+      var m = self.moodMix(pt[0], pt[1], pt[2]);
+      if (!sum) sum = m.map(function (o) { return o.w; });
+      else m.forEach(function (o, i) { sum[i] += o.w; });
+    });
+    var out = this.moodMix(pts[pts.length - 1][0], pts[pts.length - 1][1], tense), s2 = 0;
+    // Moods that only brushed the day are left out, so the day's colours stay clear, not grey.
+    out.forEach(function (o, i) { o.w = Math.max(0, sum[i] / pts.length - 0.08); s2 += o.w; });
+    out.forEach(function (o) { o.w = o.w / s2; });
+    return out;
+  }
+  // For small dots: the two strongest moods' own colours side by side, not mixed into one.
+  paintMix(mix) {
+    mix = mix.slice().sort(function (x, y) { return y.w - x.w; });
+    var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
+    if (mix[1].w < 0.2) return rgb(mix[0].rgb);
+    var a = mix[0], b = mix[1];
+    if (b.lab[0] > a.lab[0]) { var t = a; a = b; b = t; }
+    return 'linear-gradient(135deg, ' + rgb(a.rgb) + ' 28%, ' + rgb(b.rgb) + ' 72%)';
+  }
+  paint(p, e, tense) { return this.paintMix(this.moodMix(p, e, tense)); }
+  // A smooth pebble: the radius drifts with two and three soft lobes (plus quicker ripples when tense).
+  blob(R, amp, seed, ripple) {
+    var n = 14, pts = [], i;
+    var f = function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); };
+    for (i = 0; i < n; i++) {
+      var a = i / n * 2 * Math.PI - Math.PI / 2;
+      var w = 0.6 * Math.sin(2 * a + seed) + 0.4 * Math.sin(3 * a + seed * 1.7) + ripple * Math.sin(5 * a + seed * 2.3);
+      var r = R * (1 + amp * w);
+      pts.push([100 + r * Math.cos(a), 100 + r * Math.sin(a)]);
+    }
+    var d = 'M' + f(pts[0]);
+    for (i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + f([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + f([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + f(p2);
+    }
+    return d + 'Z';
+  }
+  renderVals() {
+    var pr = this.props;
+    var num = function (v, d) { var n = Number(v); return (v === undefined || v === null || v === '' || isNaN(n)) ? d : n; };
+    // Colour and brightness come from the gliding values; the rhythm of the motion
+    // comes from the target, in steps, so the animations don't restart while it glides.
+    var p = this.state.dp, e = this.state.de;
+    var et = this.target(pr).e;
+    var tense = this.flag(pr.tense, false);
+    var size = num(pr.size, 240);
+    var mode = pr.mode || 'float';
+    var uid = String(pr.uid != null ? pr.uid : 'solo');
+    var still = this.state.reduce;
+    var breathe = mode === 'breathe';
+    // 'hold': no float or squash, for a parent that scales the glow itself (one clock).
+    var hold = mode === 'hold';
+    var en = e / 100, ent = et / 100;
+    var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
+    var self = this;
+    // A soft sphere that slowly breathes its outline; quicker ripples when tense. The outline stays clean.
+    var amp = tense ? 0.06 : 0.035, ripple = tense ? 0.45 : 0;
+    var ds = [0.4, 1.7, 3.1, 4.4, 5.6].map(function (k) { return self.blob(56, amp, k, ripple); });
+    var sine = '0.37 0 0.63 1', soft = '0.3 0.1 0.7 0.9';
+    var lvl = ent < 0.34 ? 0 : ent < 0.67 ? 1 : 2;
+    var quiet = still || hold || breathe;
+    // No squash: the light inside stays put. Breathing grows and shrinks the whole glow evenly.
+    var sv = '1 1;1 1;1 1', sd = '6s', st = '0;0.5;1';
+    if (breathe && !still) { sv = '0.82 0.82;1.12 1.12;0.82 0.82'; st = '0;0.4;1'; sd = '10s'; }
+    // The colours. Each mood nearby brings its family of three colours (calm: teal, aqua and mint), and they
+    // melt into each other in wide, soft fields that circle slowly, like a mesh gradient.
+    // Between moods each keeps its own colours on its own side: angry and low shows reds and blues
+    // moving together, not purple. The nearer mood takes up more of the glow.
+    // Given a whole day (points), every check-in adds its moods, so the day's glow holds all of them.
+    var pts = this.pointsOf(pr.points);
+    var ms = pts ? this.dayMix(pts, tense) : this.moodMix(p, e, tense), wmax = 0;
+    ms.forEach(function (o) { wmax = Math.max(wmax, o.w); });
+    var R = 4 + 28 * (1 - wmax);
+    // A whole day can hold moods that never meet in one moment (calm, stressed, tired), so its moods
+    // are spaced evenly around the glow, the biggest first, and none hides behind another.
+    var dayAt = {};
+    if (pts) {
+      var act = ms.map(function (o, i) { return i; }).filter(function (i) { return ms[i].w > 0; });
+      act.sort(function (x, y) { return ms[y].w - ms[x].w; });
+      act.forEach(function (i, n) { dayAt[i] = 200 + n * 360 / act.length; });
+    }
+    var vals = {};
+    ms.forEach(function (o, i) {
+      var at = dayAt[i] != null ? dayAt[i] : o.m.at;
+      var a = at * Math.PI / 180, rr = (i === 0 && !pts) ? 0 : R, w = o.w;
+      var mx = 100 + rr * Math.cos(a), my = 100 + rr * Math.sin(a);
+      var spread = 6 + 24 * w, rb = 10 * Math.min(1, w * 10) + 43 * Math.sqrt(w), op = Math.min(1, w * 5).toFixed(3);
+      [0, 1, 2].forEach(function (k) {
+        var b = (at + k * 120 + 30) * Math.PI / 180, j = i * 3 + k;
+        var dx = (7 * Math.cos(j * 2.4)).toFixed(1), dy = (7 * Math.sin(j * 1.7)).toFixed(1), dur = 7 + (j * 1.618) % 8;
+        vals['p' + j] = {
+          cx: (mx + spread * Math.cos(b)).toFixed(1), cy: (my + spread * Math.sin(b)).toFixed(1),
+          r: (rb * [1, 0.9, 0.8][k]).toFixed(1), c: rgb(o.rgbs[k]), o: op,
+          mv: still ? '0 0;0 0;0 0' : '0 0;' + dx + ' ' + dy + ';0 0',
+          mvDur: (tense ? dur * 0.5 : dur).toFixed(1) + 's'
+        };
+      });
+    });
+    vals.spin = still ? '0 100 100;0 100 100' : '0 100 100;360 100 100';
+    vals.spinDur = tense ? '9s' : '26s';
+    // Under the colour fields: the same colours mixed, rich, never grey; it only shows at the very edges.
+    // The light around the glow mixes the colours, as light does.
+    var bLab = this.blendLab(ms);
+    var cB = this.labToRgb([bLab[0], bLab[1] * 1.1, bLab[2] * 1.1]);
+    var cA = this.labToRgb([Math.min(0.92, bLab[0] + 0.06), bLab[1] * 1.1, bLab[2] * 1.1]);
+    var cC = this.labToRgb([Math.max(0.25, bLab[0] - 0.08), bLab[1] * 1.15, bLab[2] * 1.15]);
+    var label = pr.label || '';
+    vals.boxPx = (size + 20) + 'px';
+    vals.bg = pr.bg || 'transparent';
+    vals.size = size;
+    vals.uid = uid;
+    vals.label = label;
+    vals.hidden = label ? 'false' : 'true';
+    vals.cA = rgb(cA); vals.cB = rgb(cB); vals.cC = rgb(cC);
+    vals.light = rgb(this.mix(cA, [255, 255, 255], 0.7).map(Math.round));
+    vals.lightA = (0.14 + en * 0.2).toFixed(2);
+    vals.rimA = (0.42 - en * 0.12).toFixed(2);
+    vals.hiA = (0.12 + en * 0.14).toFixed(2);
+    vals.edge = rgb(this.mix(cB, [255, 255, 255], 0.3).map(Math.round));
+    vals.haloA = (0.1 + en * 0.42).toFixed(2);
+    vals.blurA = (0.3 + en * 0.45).toFixed(2);
+    vals.haloBlur = (9 + en * 9).toFixed(1);
+    vals.sine2 = sine + ';' + sine;
+    vals.floatValues = quiet ? '0 0;0 0;0 0' : '0 0;0 -' + [3, 4, 5][lvl] + ';0 0';
+    vals.floatDur = tense ? '3.1s' : '7.3s';
+    vals.haloValues = still ? '1;1;1' : '0.85;1;0.85';
+    vals.scaleValues = sv; vals.scaleTimes = st; vals.scaleSplines = sine + ';' + sine; vals.scaleDur = sd;
+    vals.d0 = ds[0];
+    vals.morphValues = still ? ds[0] + ';' + ds[0] : ds.concat([ds[0]]).join(';');
+    vals.morphTimes = still ? '0;1' : '0;0.2;0.4;0.6;0.8;1';
+    vals.morphSplines = still ? soft : [soft, soft, soft, soft, soft].join(';');
+    vals.morphDur = tense ? '3.7s' : '11.3s';
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

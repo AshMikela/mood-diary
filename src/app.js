@@ -217,7 +217,7 @@
       return this.store.log.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.ts - b.ts; });
     }
     exportCsv() {
-      var rows = [['kind', 'date', 'time', 'pleasant (0-100)', 'energy (0-100)', 'tense', 'word', 'how strong', 'about', 'note', 'tried', 'how it went', 'added the next day']];
+      var rows = [['kind', 'date', 'time', 'pleasant (0-100)', 'energy (0-100)', 'tense', 'word', 'how strong', 'what caused it', 'note', 'tried', 'how it went', 'added the next day']];
       this.allEntries().forEach(function (x) {
         rows.push(['check-in', x.date, x.added ? '' : x.t, x.p, x.e, x.tense ? 'yes' : 'no', x.word, x.strength || '', (x.causes || []).join('; '), x.note || '', x.tried || '', x.result || '', x.added ? 'yes' : '']);
       });

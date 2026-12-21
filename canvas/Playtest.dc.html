@@ -46,7 +46,7 @@
         </div>
         <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
           <li class="rise d1" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,0.06)"><span aria-hidden="true" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#F4F2FA;color:#1B1D33;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">1</span><span style="font-size:17px;line-height:22px;font-weight:700">Move the light to how you feel</span></li>
-          <li class="rise d2" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,0.06)"><span aria-hidden="true" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#F4F2FA;color:#1B1D33;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">2</span><span style="font-size:17px;line-height:22px;font-weight:700">Pick a word if one fits, and what it&#39;s about</span></li>
+          <li class="rise d2" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,0.06)"><span aria-hidden="true" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#F4F2FA;color:#1B1D33;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">2</span><span style="font-size:17px;line-height:22px;font-weight:700">Pick a word if one fits, and what&#39;s causing it</span></li>
           <li class="rise d3" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,0.06)"><span aria-hidden="true" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#F4F2FA;color:#1B1D33;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">3</span><span style="font-size:17px;line-height:22px;font-weight:700">Save. That&#39;s it.</span></li>
         </ol>
         <p style="margin:0;font-size:16px;line-height:24px;color:#C9C6DA">{{intro.over}}</p>
@@ -175,6 +175,17 @@
             </sc-for>
           </div>
         </div>
+        <div role="group" aria-labelledby="pt-about" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+            <h2 id="pt-about" style="margin:0;font-size:20px;line-height:26px;font-weight:800">What&#39;s causing it?</h2>
+            <span style="font-size:15px;line-height:22px;color:#C9C6DA">If you know</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{causes}}" as="c" hint-placeholder-count="10">
+              <button class="press" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height:44px;padding:0 16px;border-radius:22px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:16px;font-weight:700">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <h2 id="pt-strong" style="margin:0;font-size:20px;line-height:26px;font-weight:800">How strong is it?</h2>
           <div role="radiogroup" aria-labelledby="pt-strong" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
@@ -183,23 +194,12 @@
             </sc-for>
           </div>
         </div>
-        <div role="group" aria-labelledby="pt-about" style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
-            <h2 id="pt-about" style="margin:0;font-size:20px;line-height:26px;font-weight:800">What&#39;s it about?</h2>
-            <span style="font-size:15px;line-height:22px;color:#C9C6DA">Pick any</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <sc-for list="{{causes}}" as="c" hint-placeholder-count="9">
-              <button class="press" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height:44px;padding:0 16px;border-radius:22px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:16px;font-weight:700">{{c.label}}</button>
-            </sc-for>
-          </div>
-        </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <button aria-expanded="{{note.open}}" onClick="{{toggleNote}}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 0;border:0;background:transparent;color:#C9C6DA;font-size:16px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Add a note</button>
           <sc-if value="{{note.open}}" hint-placeholder-val="{{ false }}">
             <label class="rise" style="display:flex;flex-direction:column;gap:8px">
               <span style="font-size:15px;line-height:22px;color:#C9C6DA">Only you will see this</span>
-              <textarea rows="3" value="{{note.text}}" onChange="{{setNote}}" placeholder="Anything you want to remember" style="width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-family:inherit;font-size:16px;line-height:24px;resize:none"></textarea>
+              <textarea id="pt-note" rows="3" value="{{note.text}}" onChange="{{setNote}}" placeholder="{{note.hint}}" style="width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-family:inherit;font-size:16px;line-height:24px;resize:none"></textarea>
             </label>
           </sc-if>
         </div>
@@ -515,7 +515,7 @@
             </div>
           </sc-if>
           <p style="margin:0;font-size:16px;line-height:24px">{{month.wonder}}</p>
-          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Hints, not proof. They come from what you said each day was about. Days without a check-in are simply left out.</p>
+          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Hints, not proof. They come from what you said was causing how you felt. Days without a check-in are simply left out.</p>
         </section>
       </div>
     </section>
@@ -1027,6 +1027,8 @@ class Component extends DCLogic {
     if (cs.indexOf('Waiting for news') >= 0) return 'Waiting for news';
     if (/angry|frustrat|irritat|resent|worked up/.test(w)) return 'Angry';
     if (/lonely/.test(w)) return 'Lonely';
+    // Feeling low while alone: the ideas for loneliness fit better than the ones for sadness.
+    if (cs.indexOf('Being alone') >= 0 && /^(sad|disappointed|numb|not great)$/.test(w)) return 'Lonely';
     if (/anx|worr|nervous|scared|on edge/.test(w)) return 'Worried';
     if (/stress|overwhelm|wound up/.test(w)) return 'Overwhelmed';
     if (/sad|drain|disappoint|numb|tired|hopeless|low|not great|bored/.test(w)) return 'Low';
@@ -1212,7 +1214,7 @@ class Component extends DCLogic {
         return { label: l, on: on, bg: st.bg, fg: st.fg, border: st.border, pick: function () { var o = {}; o[key] = on ? '' : l; setCur(o); } };
       });
     };
-    var CAUSES = ['Work or study', 'Money', 'Partner', 'Family', 'Friends', 'Health', 'Sleep', 'Waiting for news', 'Something else'];
+    var CAUSES = ['Work or study', 'Money', 'Partner', 'Family', 'Friends', 'Being alone', 'Health', 'Sleep', 'Waiting for news', 'Something else'];
 
     var idea = this.currentIdea();
     var waiting = !s.breathOnly && s.fam === 'Waiting for news';
@@ -1240,7 +1242,7 @@ class Component extends DCLogic {
     var sx = list[selIdx];
     var daySel = sx ? {
       title: sx.t + ' \u00b7 ' + sx.word + (sx.strength ? ' (' + sx.strength.toLowerCase() + ')' : ''),
-      about: sx.causes.length ? 'About ' + sx.causes.join(', ').toLowerCase() : 'No topic picked',
+      about: sx.causes.length ? 'About ' + sx.causes.join(', ').toLowerCase() : 'No cause picked',
       tried: sx.tried && sx.result ? this.resultLine(sx.tried, sx.result) : (sx.note ? 'Note: ' + sx.note : 'Nothing else noted')
     } : { title: '', about: '', tried: '' };
 
@@ -1388,9 +1390,19 @@ class Component extends DCLogic {
       strengths: single(['A little', 'Quite', 'Very'], 'strength'),
       causes: CAUSES.map(function (l) {
         var on = !!c.causes[l], st = self.chip(on);
-        return { label: l, on: on, bg: st.bg, fg: st.fg, border: st.border, pick: function () { var o = Object.assign({}, self.state.cur.causes); o[l] = !on; setCur({ causes: o }); } };
+        return { label: l, on: on, bg: st.bg, fg: st.fg, border: st.border, pick: function () {
+          var o = Object.assign({}, self.state.cur.causes); o[l] = !on;
+          // 'Something else' opens the note, so you can say what it was.
+          if (l === 'Something else' && !on) {
+            setCur({ causes: o, noteOpen: true });
+            setTimeout(function () {
+              var t = document.getElementById('pt-note');
+              if (t) t.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }, 60);
+          } else setCur({ causes: o });
+        } };
       }),
-      note: { open: c.noteOpen, text: c.note },
+      note: { open: c.noteOpen, text: c.note, hint: c.causes['Something else'] ? 'What was it?' : 'Anything you want to remember' },
       toggleNote: function () { setCur({ noteOpen: !self.state.cur.noteOpen }); },
       setNote: function (ev) { setCur({ note: ev.target.value }); },
       backFeel: go('feel', 'back'),

@@ -140,7 +140,7 @@ def main():
     write('index.html', shell)
     write('app.js', js)
     write('manifest.webmanifest', read(SRC, 'manifest.webmanifest'))
-    h = hashlib.sha1((shell + js + read(SRC, 'manifest.webmanifest')).encode()).hexdigest()[:10]
+    h = hashlib.sha1((shell + js + read(SRC, 'manifest.webmanifest') + read(SRC, 'sw.js')).encode()).hexdigest()[:10]
     write('sw.js', read(SRC, 'sw.js').replace('__VERSION__', h))
     write('.nojekyll', '')
     print('Built docs/ version', h, '| app.js', len(js) // 1024, 'KB')

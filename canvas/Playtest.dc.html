@@ -181,10 +181,20 @@
             <span style="font-size:15px;line-height:22px;color:#C9C6DA">If you know</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <sc-for list="{{causes}}" as="c" hint-placeholder-count="12">
+            <sc-for list="{{causes}}" as="c" hint-placeholder-count="10">
               <button class="press" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height:44px;padding:0 16px;border-radius:22px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:16px;font-weight:700">{{c.label}}</button>
             </sc-for>
+            <button class="press" aria-expanded="{{causeAdd.open}}" onClick="{{toggleCauseAdd}}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:22px;border:1px dashed rgba(255,255,255,0.45);background:transparent;color:#F4F2FA;font-size:16px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Add your own</button>
+            <sc-if value="{{causeMore.show}}" hint-placeholder-val="{{ true }}">
+              <button class="press" aria-expanded="{{causeMore.open}}" onClick="{{toggleCauseMore}}" style="height:44px;padding:0 10px;border:0;background:transparent;color:#C9C6DA;font-size:16px;font-weight:700">{{causeMore.label}}</button>
+            </sc-if>
           </div>
+          <sc-if value="{{causeAdd.open}}" hint-placeholder-val="{{ false }}">
+            <div class="rise" style="display:flex;gap:8px">
+              <input id="pt-cause-in" type="text" maxlength="30" aria-label="Your own cause" value="{{causeAdd.text}}" onChange="{{setCauseDraft}}" onKeyDown="{{causeKey}}" placeholder="In a word or two" style="flex:1;min-width:0;height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-family:inherit;font-size:16px">
+              <button class="press" onClick="{{saveCause}}" style="height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:transparent;color:#F4F2FA;font-size:15px;font-weight:700">Add</button>
+            </div>
+          </sc-if>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <h2 id="pt-strong" style="margin:0;font-size:20px;line-height:26px;font-weight:800">How strong is it?</h2>
@@ -295,6 +305,18 @@
                 <p style="margin:0;font-size:16px;line-height:24px">{{idea.why}}</p>
                 <sc-if value="{{idea.hasCaution}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">{{idea.caution}}</p></sc-if>
                 <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">{{idea.evidenceLine}}</p>
+              </div>
+            </sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button aria-expanded="{{ideaAdd.open}}" onClick="{{toggleIdeaAdd}}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 0;border:0;background:transparent;color:#C9C6DA;font-size:16px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Add your own idea</button>
+            <sc-if value="{{ideaAdd.open}}" hint-placeholder-val="{{ false }}">
+              <div class="rise" style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:15px;line-height:22px;color:#C9C6DA">Something that helps you. It joins your ideas, and moves up when it helps.</span>
+                <div style="display:flex;gap:8px">
+                  <input id="pt-idea-in" type="text" maxlength="40" aria-label="Your own idea" value="{{ideaAdd.text}}" onChange="{{setIdeaDraft}}" onKeyDown="{{ideaKey}}" placeholder="Like: play guitar" style="flex:1;min-width:0;height:44px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-family:inherit;font-size:16px">
+                  <button class="press" onClick="{{saveIdea}}" style="height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:transparent;color:#F4F2FA;font-size:15px;font-weight:700">Add</button>
+                </div>
               </div>
             </sc-if>
           </div>
@@ -617,6 +639,29 @@
             <button role="switch" aria-checked="{{set.lock.on}}" aria-label="{{set.lock.aria}}" onClick="{{set.lock.toggle}}" style="flex:none;position:relative;width:56px;height:44px;padding:0;border:0;background:transparent"><span aria-hidden="true" style="position:absolute;left:2px;top:6px;width:52px;height:32px;border-radius:16px;background:{{set.lock.track}};transition:background .2s"></span><span aria-hidden="true" style="position:absolute;top:9px;left:{{set.lock.knob}};width:26px;height:26px;border-radius:13px;background:#F4F2FA;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:left .2s cubic-bezier(.2,.8,.2,1)"></span></button>
           </div>
         </section>
+        <section aria-labelledby="pt-mine" class="rise d2" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+          <h2 id="pt-mine" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Your own causes and ideas</h2>
+          <sc-if value="{{mineList.none}}" hint-placeholder-val="{{ true }}">
+            <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">Nothing yet. Add your own under What&#39;s causing it? in a check-in, or with Add your own idea on an idea.</p>
+          </sc-if>
+          <sc-if value="{{mineList.hasCauses}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;line-height:20px;font-weight:800">Causes</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{mineList.causes}}" as="m" hint-placeholder-count="2">
+                <button class="press" aria-label="{{m.aria}}" onClick="{{m.remove}}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-size:16px;font-weight:700">{{m.label}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{mineList.hasIdeas}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;line-height:20px;font-weight:800">Ideas</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{mineList.ideas}}" as="m" hint-placeholder-count="2">
+                <button class="press" aria-label="{{m.aria}}" onClick="{{m.remove}}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-size:16px;font-weight:700">{{m.label}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Tap one to remove it. Check-ins you already saved keep it.</p>
+        </section>
         <section aria-labelledby="pt-diary" class="rise d2" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
           <h2 id="pt-diary" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Your diary</h2>
           <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">{{set.countLine}}</p>
@@ -704,7 +749,9 @@ class Component extends DCLogic {
       'A slow out-breath slows your heart and settles your body. Keep it gentle: big deep breaths can wind you up.',
       'Moderate', 'Fincham 2023; Laborde 2022',
       'If noticing your breath makes it worse, open your eyes and focus on what\u2019s around you.');
+    var linkWhy = 'Doing more of what tends to lift you is the heart of behavioural activation, one of the best-tested ways to ease low mood. Small and planned works better than waiting until you feel like it.';
     this._c = {
+      linkWhy: linkWhy,
       intro: {
         why: 'Putting a feeling into words often takes a little of the edge off it.',
         over: 'Over time, your entries show what lifts you and what weighs on you.',
@@ -798,8 +845,7 @@ class Component extends DCLogic {
       // When a cause keeps coming with your good check-ins, this is what to suggest on a harder one.
       // Doing more of what lifts you is behavioural activation.
       links: (function () {
-        var why = 'Doing more of what tends to lift you is the heart of behavioural activation, one of the best-tested ways to ease low mood. Small and planned works better than waiting until you feel like it.';
-        var L = function (title, time, kind, steps) { return I(title, time, kind, steps, why, 'Strong', 'Cuijpers 2007; Ekers 2014'); };
+        var L = function (title, time, kind, steps) { return I(title, time, kind, steps, linkWhy, 'Strong', 'Cuijpers 2007; Ekers 2014'); };
         return {
           'Friends': L('Reach out to a friend', '5 min', 'people', ['Pick one friend you\u2019d like to see or hear from.', 'Message or call. Suggest something small: a call, a walk, a coffee.', 'If now doesn\u2019t work, agree on a time.']),
           'Family': L('Get in touch with family', '5 min', 'people', ['Pick one person in your family.', 'Call, message or drop by.', 'Share one small thing from your day.']),
@@ -808,7 +854,13 @@ class Component extends DCLogic {
           'Being alone': L('Some time to yourself', '20 min', 'mind', ['Find 20 minutes on your own, phone away.', 'Do something quiet you enjoy: read, walk, music.', 'If needed, tell people when you\u2019ll be back.']),
           'Sleep': L('Protect your sleep tonight', '2 min', 'action', ['Pick a time to start winding down tonight.', 'Put screens away half an hour before bed.', 'Keep your usual wake-up time tomorrow.']),
           'Work or study': L('Get one small thing done', '15 min', 'action', ['Pick one small task you can finish.', 'Work on it for 15 minutes, nothing else.', 'Notice the sense of done afterwards.']),
-          'Health': L('Look after your body', '10 min', 'body', ['Drink some water, and eat something if you haven\u2019t.', 'Stretch or step outside for a few minutes.', 'Do one thing your body has been asking for.'])
+          'Body or health': L('Look after your body', '10 min', 'body', ['Drink some water, and eat something if you haven\u2019t.', 'Stretch or step outside for a few minutes.', 'Do one thing your body has been asking for.']),
+          'Outdoors or weather': L('Get outside for a bit', '15 min', 'body', ['Step outside, somewhere green or near water if you can.', 'Walk or sit for 15 minutes, phone in your pocket.', 'Notice the light, the air, what you hear.']),
+          'Hobbies or fun': L('Make time for something fun', '20 min', 'action', ['Pick something you enjoy for its own sake.', 'Give it 20 minutes, even before you feel like it.', 'Notice any enjoyment, even a little.']),
+          'Caring for someone': L('Time with someone you care for', '15 min', 'people', ['Pick someone you look after: a child, a parent, a pet.', 'Spend 15 minutes on something you both enjoy.', 'Leave the to-do list out of it.']),
+          'Home': L('Ten minutes for your space', '10 min', 'action', ['Pick one small spot: a desk, a shelf, a corner.', 'Tidy or brighten it for ten minutes.', 'Enjoy the finished spot for a moment.']),
+          'Food or drink': L('Have a proper meal', '20 min', 'body', ['Make or get something you enjoy eating.', 'Sit down for it, away from screens.', 'Notice how you feel afterwards.']),
+          'How I see myself': L('Note one thing you did well', '2 min', 'mind', ['Think of one thing you did well today, however small.', 'Write it down in one line.', 'Read it back once.'])
         };
       })()
     };
@@ -836,6 +888,7 @@ class Component extends DCLogic {
       cur: cur, checkins: checkins, daySel: -1, last: last, editDay: 0, days: {},
       fam: last ? this.family(last) : 'Overwhelmed', ideaIdx: 0, breathOnly: false, why: false, safeWhy: false,
       br: { phase: 'ready', n: 1 }, after: '', results: {},
+      mine: { causes: [], ideas: [] }, causeMore: false, causeAdd: false, causeDraft: '', ideaAdd: false, ideaDraft: '',
       goods: [], goodDraft: '', monthSel: monthSel, mapFam: last ? this.family(last) : 'Overwhelmed', toast: '',
       wiped: false, set: { rems: { morning: [false, '09:00'], afternoon: [false, '14:00'], evening: [true, '21:00'] }, lock: false, ask: false }
     };
@@ -1103,8 +1156,9 @@ class Component extends DCLogic {
       .sort(function (a, b) { return tally[b].helped - tally[a].helped || tally[a].used - tally[b].used; }).slice(0, 2)
       .map(function (t) { return mark(self.findIdea(t), 'Helped you ' + tally[t].helped + ' of ' + tally[t].used + ' times when you ' + self.famPhrase(fam) + '.', 'helped'); });
     var lk = this.links(hist), cur = L.causes || [];
-    var lift = lk.lifts.filter(function (x) { return cur.indexOf(x.c) < 0 && C.links[x.c]; })[0];
-    var linked = lift ? [mark(C.links[lift.c], lift.c + ' came up in ' + lift.n + ' of your ' + lk.good + ' good check-ins.', 'link')] : [];
+    var lift = lk.lifts.filter(function (x) { return cur.indexOf(x.c) < 0 && self.linkFor(x.c); })[0];
+    var linked = lift ? [mark(this.linkFor(lift.c), lift.c + ' came up in ' + lift.n + ' of your ' + lk.good + ' good check-ins.', 'link')] : [];
+    var own = ((s.mine && s.mine.ideas) || []).map(function (t) { return self.ownIdea(t); });
     var notHelping = function (i) { var t = tally[i.title]; return !!t && t.used >= 2 && t.helped === 0; };
     var out = [], seen = {};
     var add = function (i) { if (!seen[i.title]) { seen[i.title] = true; out.push(i); } };
@@ -1112,14 +1166,45 @@ class Component extends DCLogic {
     if (L.strength === 'Very' && research[0] && research[0].kind === 'breath') add(helped.filter(function (h) { return h.title === research[0].title; })[0] || research[0]);
     helped.forEach(add);
     linked.forEach(add);
+    own.filter(function (i) { return !notHelping(i); }).forEach(add);
     research.filter(function (i) { return !notHelping(i); }).forEach(add);
-    research.filter(notHelping).forEach(add);
+    research.concat(own).filter(notHelping).forEach(add);
     return out;
   }
+  // What a check-in can be about, most-picked first for most people. On screen, the ones you pick most
+  // come first and the rest wait behind More; your own come after them.
+  causeList() {
+    return ['Work or study', 'Sleep', 'Friends', 'Family', 'Partner', 'Body or health', 'Money', 'Overthinking', 'Being active',
+      'Being alone', 'Food or drink', 'Outdoors or weather', 'Phone or social media', 'Home', 'Caring for someone', 'Hobbies or fun',
+      'How I see myself', 'Waiting for news'];
+  }
+  // A suggestion for a cause that keeps coming with good check-ins. Your own causes get a simple one.
+  linkFor(c) {
+    var C = this.content();
+    if (C.links[c]) return C.links[c];
+    if (c === 'Something else' || this.causeList().indexOf(c) >= 0) return null;
+    return { title: 'Make time for ' + c.charAt(0).toLowerCase() + c.slice(1), time: '15 min', kind: 'action', caution: '',
+      steps: ['Find a small slot for it today or tomorrow.', 'Plan a short, easy version.', 'Notice how you feel afterwards.'],
+      why: C.linkWhy, evidence: 'Strong', source: 'Cuijpers 2007; Ekers 2014' };
+  }
+  // An idea you added yourself. It is offered with the others and learns from how it went, the same way.
+  ownIdea(title) {
+    return { title: title, time: '', kind: 'own', own: true, caution: '',
+      steps: ['Do it your way, for as long as feels right.', 'Then come back and say how it went.'],
+      why: 'You added this. Each time you try it and say how it went, the app learns when it helps you, and moves it up when it does.',
+      evidence: 'Your own', source: '' };
+  }
+  cleanLabel(t, max) {
+    t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, max);
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  }
   findIdea(title) {
-    var C = this.content(), all = [C.breatheIdea];
+    var C = this.content(), self = this, all = [C.breatheIdea];
+    ((this.state.mine && this.state.mine.ideas) || []).forEach(function (t) { all.push(self.ownIdea(t)); });
     Object.keys(C.families).forEach(function (f) { all = all.concat(C.families[f].helps); });
     Object.keys(C.links).forEach(function (k) { all.push(C.links[k]); });
+    var lt = /^Make time for (.+)$/.exec(title || '');
+    if (lt) all.push(this.linkFor(lt[1].charAt(0).toUpperCase() + lt[1].slice(1)) || C.breatheIdea);
     return all.filter(function (i) { return i.title === title; })[0] || null;
   }
   famPhrase(fam) {
@@ -1220,7 +1305,7 @@ class Component extends DCLogic {
     var M = this.content().month, v = M[(n - 1) % M.length];
     if (!v) return null;
     var low = ['Work or study', 'Sleep', 'Work or study', 'Money', 'Sleep', 'Work or study', 'Partner'];
-    var good = ['Friends', 'Family', 'Friends', 'Health', 'Work or study', 'Friends'];
+    var good = ['Friends', 'Family', 'Friends', 'Body or health', 'Work or study', 'Friends'];
     var mid = ['Work or study', 'Family', 'Sleep', 'Friends'];
     var pool = v[0] < 45 ? low : v[0] >= 65 ? good : mid;
     return { p: v[0], e: v[1], tense: v[0] < 35 && v[1] > 45, causes: [pool[n % pool.length]] };
@@ -1316,7 +1401,36 @@ class Component extends DCLogic {
         return { label: l, on: on, bg: st.bg, fg: st.fg, border: st.border, pick: function () { var o = {}; o[key] = on ? '' : l; setCur(o); } };
       });
     };
-    var CAUSES = ['Work or study', 'Money', 'Partner', 'Family', 'Friends', 'Being alone', 'Being active', 'Health', 'Sleep', 'Overthinking', 'Waiting for news', 'Something else'];
+    // What's causing it: the causes you pick most come first; the rest wait behind More. Your own always show.
+    var BUILT = this.causeList(), MINE = (s.mine && s.mine.causes) || [], used = {};
+    this.history().forEach(function (x) { (x.causes || []).forEach(function (k) { used[k] = (used[k] || 0) + 1; }); });
+    var ranked = BUILT.map(function (k, i) { return [k, i]; }).sort(function (a, b) { return (used[b[0]] || 0) - (used[a[0]] || 0) || a[1] - b[1]; }).map(function (a) { return a[0]; });
+    var shownBuilt = s.causeMore ? ranked : ranked.filter(function (k, i) { return i < 8 || c.causes[k]; });
+    var hiddenN = ranked.length - shownBuilt.length;
+    var CAUSES = shownBuilt.concat(MINE).concat(['Something else']);
+    var saveCause = function () {
+      var st = self.state, t = self.cleanLabel(st.causeDraft, 30);
+      if (!t) return;
+      var mineNow = (st.mine && st.mine.causes) || [];
+      var same = BUILT.concat(mineNow, ['Something else']).filter(function (x) { return x.toLowerCase() === t.toLowerCase(); })[0];
+      var o = Object.assign({}, st.cur.causes); o[same || t] = true;
+      self.setState({ mine: same ? st.mine : Object.assign({}, st.mine, { causes: mineNow.concat([t]) }), causeAdd: false, causeDraft: '', cur: Object.assign({}, st.cur, { causes: o }) });
+    };
+    var saveIdea = function () {
+      var st = self.state, t = self.cleanLabel(st.ideaDraft, 40);
+      if (!t) return;
+      var have = self.findIdea(t) || self.findIdea(((st.mine && st.mine.ideas) || []).filter(function (x) { return x.toLowerCase() === t.toLowerCase(); })[0]);
+      var title = have ? have.title : t;
+      var mineNow = (st.mine && st.mine.ideas) || [];
+      self.setState({ mine: have ? st.mine : Object.assign({}, st.mine, { ideas: mineNow.concat([t]) }), ideaAdd: false, ideaDraft: '', why: false }, function () {
+        var i = self.offerList().map(function (x) { return x.title; }).indexOf(title);
+        if (i >= 0) self.setState({ ideaIdx: i });
+      });
+    };
+    var focusSoon = function (id) { setTimeout(function () { var el = document.getElementById(id); if (el) el.focus(); }, 80); };
+    var removeMine = function (kind, t) {
+      return function () { var o = {}; o[kind] = (self.state.mine[kind] || []).filter(function (x) { return x !== t; }); self.setState({ mine: Object.assign({}, self.state.mine, o) }); };
+    };
 
     var idea = this.currentIdea();
     // Saved, after a good check-in: how often its cause came with good check-ins this week.
@@ -1462,7 +1576,7 @@ class Component extends DCLogic {
         p: dayP, e: dayE, tense: list.length ? dayTense : false, points: dayPts
       },
       toHome: go('home', 'back'),
-      goFeel: function () { self.setState({ cur: self.blank(), editDay: 0 }); self.go('feel', 'fwd'); },
+      goFeel: function () { self.setState({ cur: self.blank(), editDay: 0, causeMore: false, causeAdd: false, causeDraft: '' }); self.go('feel', 'fwd'); },
       goDay: go('day', 'up'),
       goHelp: go('help', 'up'),
       goSettings: function () { self.setState({ set: Object.assign({}, self.state.set, { ask: false }) }); self.go('settings', 'fwd'); },
@@ -1472,7 +1586,7 @@ class Component extends DCLogic {
       askDelete: function () { self.setState({ set: Object.assign({}, self.state.set, { ask: true }) }); },
       keepDiary: function () { self.setState({ set: Object.assign({}, self.state.set, { ask: false }) }); },
       doDelete: function () {
-        self.setState({ checkins: [], last: null, days: {}, results: {}, goods: [], wiped: true, daySel: -1, set: Object.assign({}, self.state.set, { ask: false }) });
+        self.setState({ checkins: [], last: null, days: {}, results: {}, goods: [], mine: { causes: [], ideas: [] }, wiped: true, daySel: -1, set: Object.assign({}, self.state.set, { ask: false }) });
         self.go('home', 'back');
         self.toast('Everything is deleted. Your diary starts fresh.');
       },
@@ -1528,6 +1642,13 @@ class Component extends DCLogic {
           } else setCur({ causes: o });
         } };
       }),
+      causeAdd: { open: !!s.causeAdd, text: s.causeDraft || '' },
+      causeMore: { show: hiddenN > 0 || !!s.causeMore, open: !!s.causeMore, label: s.causeMore ? 'Fewer' : 'More (' + hiddenN + ')' },
+      toggleCauseAdd: function () { var on = !self.state.causeAdd; self.setState({ causeAdd: on }); if (on) focusSoon('pt-cause-in'); },
+      toggleCauseMore: function () { self.setState({ causeMore: !self.state.causeMore }); },
+      setCauseDraft: function (ev) { self.setState({ causeDraft: ev.target.value }); },
+      saveCause: saveCause,
+      causeKey: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveCause(); } },
       note: { open: c.noteOpen, text: c.note, hint: c.causes['Something else'] ? 'What was it?' : 'Anything you want to remember' },
       toggleNote: function () { setCur({ noteOpen: !self.state.cur.noteOpen }); },
       setNote: function (ev) { setCur({ note: ev.target.value }); },
@@ -1546,14 +1667,14 @@ class Component extends DCLogic {
         where: s.editDay ? 'Yesterday shows this in Looking back now.' : part === 'evening' || part === 'night' ? 'It\u2019s in Your day now.' : 'You\u2019ll see it in Your day tonight.'
       },
       offer: { show: L.p < 40 && !s.editDay, text: offerText },
-      goIdea: function () { self.setState({ ideaIdx: 0, breathOnly: false }); self.go('idea', 'fwd'); },
+      goIdea: function () { self.setState({ ideaIdx: 0, breathOnly: false, ideaAdd: false, ideaDraft: '' }); self.go('idea', 'fwd'); },
       // idea
       mood: { p: L.p, e: L.e, tense: L.tense },
       idea: {
         forLine: waiting ? 'This is waiting worry. It\u2019s normal. You don\u2019t have to solve it right now.' : s.fam === 'Overthinking' && !s.breathOnly ? 'For overthinking, and feeling ' + L.word.toLowerCase() : 'For feeling ' + L.word.toLowerCase(),
-        title: idea.title, meta: idea.time + ' \u00b7 ' + (idea.mineKind === 'link' ? 'From your own check-ins' : 'Evidence: ' + idea.evidence),
+        title: idea.title, meta: idea.own ? 'Your own idea' : idea.time + ' \u00b7 ' + (idea.mineKind === 'link' ? 'From your own check-ins' : 'Evidence: ' + idea.evidence),
         mine: idea.mine || '', hasMine: !!idea.mine,
-        evidenceLine: idea.mineKind === 'link' ? 'Your check-ins show a link, not proof. Evidence for the method: ' + idea.evidence + '. ' + idea.source + '.' :
+        evidenceLine: idea.own ? 'From your own experience. Say how it went after you try it, so the app can learn.' : idea.mineKind === 'link' ? 'Your check-ins show a link, not proof. Evidence for the method: ' + idea.evidence + '. ' + idea.source + '.' :
           'Evidence: ' + idea.evidence + '. ' + idea.source + '. Helps somewhat, on average, for many people.',
         steps: idea.steps.map(function (t, i) { return { n: i + 1, text: t }; }),
         why: idea.why, evidence: idea.evidence, source: idea.source,
@@ -1561,6 +1682,18 @@ class Component extends DCLogic {
         whyOpen: s.why, chevron: s.why ? '180deg' : '0deg'
       },
       toggleWhy: function () { self.setState({ why: !self.state.why }); },
+      ideaAdd: { open: !!s.ideaAdd, text: s.ideaDraft || '' },
+      toggleIdeaAdd: function () { var on = !self.state.ideaAdd; self.setState({ ideaAdd: on }); if (on) focusSoon('pt-idea-in'); },
+      setIdeaDraft: function (ev) { self.setState({ ideaDraft: ev.target.value }); },
+      saveIdea: saveIdea,
+      ideaKey: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveIdea(); } },
+      // settings: your own causes and ideas
+      mineList: {
+        none: !MINE.length && !((s.mine && s.mine.ideas) || []).length,
+        hasCauses: MINE.length > 0, hasIdeas: ((s.mine && s.mine.ideas) || []).length > 0,
+        causes: MINE.map(function (t) { return { label: t, aria: 'Remove ' + t, remove: removeMine('causes', t) }; }),
+        ideas: ((s.mine && s.mine.ideas) || []).map(function (t) { return { label: t, aria: 'Remove ' + t, remove: removeMine('ideas', t) }; })
+      },
       startIdea: function () { self.go(self.currentIdea().kind === 'breath' ? 'breathe' : 'doing', 'fwd'); },
       nextIdea: function () { self.setState({ ideaIdx: self.state.ideaIdx + 1, why: false }); },
       toAfter: function () { self.setState({ after: '' }); self.go('after', 'fwd'); },

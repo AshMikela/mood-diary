@@ -1,6 +1,6 @@
 // Mood diary offline cache. The app's own files are kept on the phone, so it opens without a connection.
 // The diary itself is never here: it lives in the page's own storage and never leaves the phone.
-var VERSION = 'mood-1e46e395cb';
+var VERSION = 'mood-4a80ccf115';
 var FONTS = 'mood-fonts';
 var CORE = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 

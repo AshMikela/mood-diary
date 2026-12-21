@@ -13,10 +13,16 @@
   };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(STORE)); if (s && s.v === 1 && Array.isArray(s.log)) return s; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(STORE)); if (s && s.v === 1 && Array.isArray(s.log)) return migrate(s); } catch (e) {}
     return null;
   }
-  function blankStore() { return { v: 1, seenIntro: false, log: [], results: {}, goods: [], set: clone(DEFAULT_SET) }; }
+  function blankStore() { return { v: 1, seenIntro: false, log: [], results: {}, goods: [], mine: { causes: [], ideas: [] }, set: clone(DEFAULT_SET) }; }
+  // Older diaries: 'Health' is now 'Body or health', and your own causes and ideas need a place.
+  function migrate(s) {
+    s.log.forEach(function (x) { if (x.causes) x.causes = x.causes.map(function (c) { return c === 'Health' ? 'Body or health' : c; }); });
+    s.mine = { causes: (s.mine && s.mine.causes) || [], ideas: (s.mine && s.mine.ideas) || [] };
+    return s;
+  }
   function appUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
 
   // Hand a file to the phone: the share sheet where there is one, otherwise a download.
@@ -63,6 +69,7 @@
         checkins: todays, last: last,
         fam: last ? this.family(last) : 'Overwhelmed', mapFam: last ? this.family(last) : 'Overwhelmed',
         results: st.results || {},
+        mine: st.mine || { causes: [], ideas: [] },
         goods: st.goods.filter(function (g) { return g.date === k; }).map(function (g) { return g.text; }),
         set: Object.assign({}, st.set, { lock: false, ask: !!ask })
       };
@@ -81,6 +88,7 @@
         v: 1, seenIntro: !!st.seenIntro || !/^intro/.test(s.screen),
         log: st.log.filter(function (x) { return x.date !== k; }).concat(s.checkins.map(function (x) { return Object.assign({}, x, { date: x.date || k }); })),
         results: s.results || {},
+        mine: s.mine || { causes: [], ideas: [] },
         goods: st.goods.filter(function (g) { return g.date !== k; }).concat(s.goods.map(function (t) { return { date: k, text: t }; })),
         set: set
       };
@@ -302,7 +310,7 @@
       }
       // Delete everything also clears the diary kept on the phone.
       var wipe = v.doDelete;
-      v.doDelete = function () { self.store.log = []; self.store.goods = []; self.store.results = {}; wipe(); self.persist(); };
+      v.doDelete = function () { self.store.log = []; self.store.goods = []; self.store.results = {}; self.store.mine = { causes: [], ideas: [] }; wipe(); self.persist(); };
       v.exportCsv = function () { self.exportCsv(); };
       v.exportPdf = function () { self.exportPdf(); };
       v.exportIcs = function () { self.exportIcs(); };

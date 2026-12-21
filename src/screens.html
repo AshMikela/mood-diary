@@ -37,6 +37,29 @@
           <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">Your diary lives in Chrome on this phone. Clearing Chrome&#39;s data for this app deletes it, so export a copy now and then.</p>
         </section>
 
+        <section aria-labelledby="ap-mine" class="rise d2" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+          <h2 id="ap-mine" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Your own causes and ideas</h2>
+          <sc-if value="{{mineList.none}}" hint-placeholder-val="{{ true }}">
+            <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">Nothing yet. Add your own under What&#39;s causing it? in a check-in, or with Add your own idea on an idea.</p>
+          </sc-if>
+          <sc-if value="{{mineList.hasCauses}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;line-height:20px;font-weight:800">Causes</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{mineList.causes}}" as="m" hint-placeholder-count="2">
+                <button class="press" aria-label="{{m.aria}}" onClick="{{m.remove}}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-size:16px;font-weight:700">{{m.label}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{mineList.hasIdeas}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;line-height:20px;font-weight:800">Ideas</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{mineList.ideas}}" as="m" hint-placeholder-count="2">
+                <button class="press" aria-label="{{m.aria}}" onClick="{{m.remove}}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.36);background:rgba(255,255,255,0.10);color:#F4F2FA;font-size:16px;font-weight:700">{{m.label}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <p style="margin:0;font-size:14px;line-height:20px;color:#BDBAD3">Tap one to remove it. Check-ins you already saved keep it.</p>
+        </section>
         <section aria-labelledby="ap-diary" class="rise d2" style="padding:20px;border-radius:28px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
           <h2 id="ap-diary" style="margin:0;font-size:20px;line-height:26px;font-weight:800">Your diary</h2>
           <p style="margin:0;font-size:15px;line-height:22px;color:#C9C6DA">{{app.countLine}}</p>

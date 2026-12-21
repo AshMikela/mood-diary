@@ -130,6 +130,7 @@ def main():
         '  }',
         '  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});',
         '})();',
+        read(SRC, 'install.js'),
     ])
     shell = read(SRC, 'index.html').replace('/*MOOD_CSS*/', css)
     for name in ('icon-192.png', 'icon-512.png', 'icon-maskable-512.png'):
